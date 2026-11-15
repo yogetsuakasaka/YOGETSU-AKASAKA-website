@@ -5,7 +5,8 @@
 export const site = {
   nameEn: 'Yogetsu Akasaka',
   nameJa: '赤坂 陽月',
-  email: 'yogetsuakasaka@gmail.com',
+  /** EPK 2026 記載の依頼窓口 */
+  email: 'bookings@yogetsuakasaka.com',
   social: {
     instagram: 'https://www.instagram.com/yochanting',
     youtube: 'https://www.youtube.com/@yogetsuakasaka',
@@ -28,9 +29,11 @@ export const featuredOn = [
   'TEDx',
   'NHK WORLD-JAPAN',
   'VICE',
+  'AFP',
   'Time Out Tokyo',
   'Wonderfruit',
   'Shambala',
+  'BaliSpirit Festival',
   'Colours of Ostrava',
   'Envision Festival',
   'Esalen Institute',

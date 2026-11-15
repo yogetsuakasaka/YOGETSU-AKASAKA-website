@@ -67,6 +67,10 @@ const endpoint = site.bookingEndpoint;
           <a class="mail" href={`mailto:${site.email}`}><Icon name="mail" size={22} /> {site.email}</a>
         </div>
         <div class="side__block reveal">
+          <p class="eyebrow">{d.riderTitle}</p>
+          <ul class="rider">{d.rider.map((r) => <li>{r}</li>)}</ul>
+        </div>
+        <div class="side__block reveal">
           <p class="eyebrow">{d.epkTitle}</p>
           <p class="muted" style="margin:10px 0 16px">{d.epkText}</p>
           <span class="btn btn--outline-dark" aria-disabled="true">EPK — {d.epkPending}</span>
@@ -117,6 +121,9 @@ const endpoint = site.bookingEndpoint;
   .chip input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
   .form__notice { background: #fff4e3; border-left: 3px solid var(--amber); padding: 14px 16px; font-size: .92rem; }
   .side { display: grid; gap: 48px; align-content: start; }
+  .rider { margin-top: 14px; display: grid; gap: 10px; font-size: .9rem; color: var(--muted-on-light); }
+  .rider li { padding-left: 18px; position: relative; }
+  .rider li::before { content: ''; position: absolute; left: 0; top: .8em; width: 8px; height: 1px; background: var(--amber-deep); }
   .mail { display: inline-flex; gap: 10px; align-items: center; font-family: var(--serif-en); font-size: 1.15rem; text-decoration: none; word-break: break-all; }
   .mail:hover { color: var(--amber-deep); }
 </style>

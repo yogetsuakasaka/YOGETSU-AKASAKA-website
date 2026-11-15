@@ -11,9 +11,9 @@ import { splitEvents, formatDate, categoryLabel } from '../data/events';
 import heroImg from '../assets/photos/hero-lantern.jpg';
 import heroWide from '../assets/photos/live-red.jpg';
 import imgLive from '../assets/photos/stage-gesture.jpg';
-import imgWorkshop from '../assets/photos/workshop-group.jpg';
-import imgTalk from '../assets/photos/portrait-smile.jpg';
-import imgPresence from '../assets/photos/meditation-white.jpg';
+import imgWorkshop from '../assets/photos/workshop-hall.jpg';
+import imgTalk from '../assets/photos/talk-hall.jpg';
+import imgPresence from '../assets/photos/meditation-pavilion.jpg';
 import imgClosing from '../assets/photos/handpan-forest.jpg';
 
 interface Props { lang: Lang }
@@ -137,6 +137,9 @@ const videoHref = site.featuredVideoId
   <!-- Featured on -->
   <section class="section featured">
     <div class="wrap reveal">
+      <ul class="stats">
+        {d.stats.map((x) => (<li><strong>{x.n}</strong><span>{x.l}</span></li>))}
+      </ul>
       <p class="eyebrow">{d.featuredLabel}</p>
       <ul class="featured__list">
         {featuredOn.map((f) => <li>{f}</li>)}
@@ -148,7 +151,7 @@ const videoHref = site.featuredVideoId
   <section class="closing">
     <Picture class="closing__img" src={imgClosing} alt="" formats={['avif', 'webp']} widths={[800, 1600]} sizes="100vw" />
     <div class="wrap closing__inner reveal">
-      <Enso size={72} class="closing__enso" />
+      <Enso size={88} class="closing__enso" />
       <h2 class="h-section">{d.closingTitle}</h2>
       <p class="muted">{d.closingText}</p>
       <div class="closing__ctas">
@@ -252,12 +255,17 @@ const videoHref = site.featuredVideoId
   .featured__list { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 24px;
     font-family: var(--serif-en); font-size: clamp(1.05rem, 2.6vw, 1.35rem); letter-spacing: .06em; color: var(--muted-on-dark); }
   .featured__list li { white-space: nowrap; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; margin-bottom: 64px; }
+  .stats li { display: grid; gap: 4px; border-top: 1px solid var(--line-dark); padding-top: 16px; }
+  .stats strong { font-family: var(--serif-en); font-weight: 400; font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; color: var(--amber-light); }
+  .stats span { font-size: .82rem; color: var(--muted-on-dark); }
+  @media (min-width: 900px) { .stats { grid-template-columns: repeat(4, 1fr); } }
 
   /* Closing */
   .closing { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(120px, 20vw, 220px); text-align: center; }
   .closing :global(.closing__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(.45) saturate(.8); }
   .closing::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--ink), rgba(14,13,11,.3) 30%, rgba(14,13,11,.4) 70%, var(--ink)); }
   .closing__inner { display: grid; justify-items: center; gap: 18px; }
-  .closing__inner :global(.closing__enso) { color: var(--amber-light); }
+  .closing__inner :global(.closing__enso) { color: var(--paper); }
   .closing__ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 16px; }
 </style>

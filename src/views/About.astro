@@ -45,6 +45,18 @@ const d = t(lang).about;
     </div>
   </section>
 
+  <section class="section section--light">
+    <div class="wrap narrow">
+      <p class="eyebrow reveal">{d.storyTitle}</p>
+      <ol class="story">
+        {d.story.map((x) => (
+          <li class="reveal"><span class="story__y">{x.y}</span><p>{x.t}</p></li>
+        ))}
+      </ol>
+      <p class="draft">{d.storyNote}</p>
+    </div>
+  </section>
+
   <section class="philo">
     <Picture class="philo__img" src={handpan} alt="" formats={['avif', 'webp']} widths={[800, 1600]} sizes="100vw" />
     <div class="wrap philo__inner reveal">
@@ -71,10 +83,15 @@ const d = t(lang).about;
   .hl dt { font-family: var(--serif-en); font-size: 1.3rem; color: var(--amber-light); }
   .hl dd { margin: 0; color: var(--muted-on-dark); }
   @media (min-width: 760px) { .hl__row { grid-template-columns: 200px 1fr; align-items: baseline; } }
+  .story { list-style: none; padding: 0; margin: 28px 0 16px; border-left: 1px solid var(--line-light); }
+  .story li { position: relative; padding: 0 0 28px 28px; display: grid; gap: 4px; }
+  .story li::before { content: ''; position: absolute; left: -5px; top: .55em; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+  .story__y { font-family: var(--serif-en); font-size: 1.4rem; color: var(--amber-deep); line-height: 1.2; }
+  @media (min-width: 760px) { .story li { grid-template-columns: 120px 1fr; gap: 24px; } }
   .philo { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(110px, 18vw, 200px); text-align: center; }
   .philo :global(.philo__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(.4); }
   .philo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--ink), transparent 30%, transparent 70%, var(--ink)); }
   .philo__inner { display: grid; justify-items: center; gap: 20px; }
-  .philo__inner :global(.philo__enso) { color: var(--amber-light); }
+  .philo__inner :global(.philo__enso) { color: var(--paper); }
   .philo__quote { font-family: var(--font-heading); font-size: clamp(1.4rem, 4.4vw, 2.2rem); line-height: 1.7; max-width: 22em; margin-bottom: 12px; }
 </style>

@@ -42,3 +42,24 @@
 ## Booking
 - 依頼の種類を選べるフォームを作りました（ライブ出演／ワークショップ／講演／リトリート／個人セッション／取材・メディア／講座）。
 - 確認したいこと：**EPK（プレス資料）のPDF**はありますか？
+
+---
+
+## 第2版：EPK 2026（India）の内容を反映
+| 箇所 | 反映した内容 |
+|---|---|
+| Workshops | プログラム名を EPK の正式名称に変更：**Voice of Zen／Zen in Motion／Zen Music Journey**（GPTのイメージにあった Zen Voice Awakening・OM Chanting は廃止） |
+| Home・Talks | 講演の題名「**What is Zen?**」（講演とガイド付き瞑想）を反映 |
+| Home・Live | ライブの名称「**Zen Experience with Handpan**」（ライブルーピング・セット）を反映 |
+| Home | 実績の数字を掲載：**再生回数 800万回以上、YouTube 登録者 17.8万人、Instagram フォロワー 2.86万人、SXSW 2023–24** |
+| About | **Story（年表）**を追加：2005年 路上でのビートボックス → 2009年 ライブルーピング → 2015年 板橋興宗禅師のもとで得度 → 東京に戻り活動を再開 → 2020年〜 動画が世界で拡散 → 2023–24年 SXSW |
+| About | 掲載メディア（NHK WORLD／VICE／AFP）、出演フェスティバルに BaliSpirit を追加 |
+| Music | Media の欄を追加（NHK WORLD の番組ページ、Audiotalks のポッドキャスト） |
+| Booking | 連絡先を **bookings@yogetsuakasaka.com** に変更し、**Technical Rider**（技術的な必要機材）を掲載 |
+| 写真 | EPK に含まれる写真を7枚追加（ワークショップ会場、蓮の上での瞑想、フェスティバル、講演会場など） |
+
+### 確認したいこと
+- **東京での活動再開の年**：EPK には「2年半の修行の後」とだけあるため、年表では 2018年と仮置きしています。
+- **電話番号・WhatsApp**：EPK には載っていますが、サイトには**掲載していません**。載せるかどうか、ご判断ください。
+- **EPK の PDF をサイトに置くか**：電話番号を含むため、置く場合は番号を除いた版にすることをおすすめします。
+- **代表動画**：EPK にある YouTube リンク（OSpVV3vTM1M、dlLY5jhJ2qI、ILxH0FWHdKY、nvIGCMhjkvw）のうち、どれが「般若心経ビートボックス」ですか？

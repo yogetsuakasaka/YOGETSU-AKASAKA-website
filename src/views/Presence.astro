@@ -7,7 +7,7 @@ import { href, type Lang } from '../i18n/utils';
 import { site } from '../data/site';
 import { events } from '../data/events';
 
-import heroImg from '../assets/photos/meditation-white.jpg';
+import heroImg from '../assets/photos/meditation-pavilion.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -98,7 +98,7 @@ const checkout = site.presenceCheckoutUrl;
 
 <style>
   .intro { display: grid; gap: 20px; justify-items: start; }
-  .intro :global(.intro__enso) { color: var(--amber-light); }
+  .intro :global(.intro__enso) { color: var(--paper); }
   .for { gap: 56px; }
   .checks { margin-top: 24px; display: grid; gap: 14px; }
   .checks li { position: relative; padding-left: 30px; font-family: var(--font-heading); }
