@@ -1,0 +1,87 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { t } from '../i18n/ui';
+import { type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+
+import heroImg from '../assets/photos/live-looping.jpg';
+import g1 from '../assets/photos/handpan-hands.jpg';
+import g2 from '../assets/photos/looper-amber.jpg';
+import g3 from '../assets/photos/crowd.jpg';
+import g4 from '../assets/photos/stage-blue.jpg';
+import g5 from '../assets/photos/ceremony.jpg';
+import g6 from '../assets/photos/performance-dark.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).music;
+const gallery = [g1, g2, g3, g4, g5, g6];
+---
+<BaseLayout lang={lang} route="music" title={d.title} description={d.intro}>
+  <PageHero image={heroImg} title={d.title} sub={d.lead} position="60% 40%" />
+
+  <section class="section">
+    <div class="wrap narrow reveal">
+      <h2 class="h-section">{d.heading}</h2>
+      <p class="lead" style="margin-top:24px">{d.intro}</p>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="wrap">
+      <p class="eyebrow reveal">{d.elementsTitle}</p>
+      <ul class="grid grid--4 elements">
+        {d.elements.map((e, i) => (
+          <li class="el reveal">
+            <span class="el__num">0{i + 1}</span>
+            <h3 class="el__title">{e.title}</h3>
+            <p class="el__sub">{e.sub}</p>
+            <p class="muted">{e.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid grid--2 listen">
+      <div class="reveal">
+        <p class="eyebrow">{d.listenTitle}</p>
+        <p class="muted" style="margin:16px 0 24px">{d.listenText}</p>
+        <a class="btn btn--gold" href={site.social.spotify} target="_blank" rel="noopener"><Icon name="spotify" size={22} /> Spotify</a>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">{d.watchTitle}</p>
+        <p class="muted" style="margin:16px 0 24px">{d.watchText}</p>
+        <a class="btn btn--ghost" href={site.social.youtube} target="_blank" rel="noopener"><Icon name="youtube" size={22} /> YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap">
+      <p class="eyebrow reveal">{d.stageTitle}</p>
+      <ul class="gallery">
+        {gallery.map((g) => (
+          <li class="reveal"><Picture src={g} alt="" formats={['avif', 'webp']} widths={[400, 800]} sizes="(min-width: 900px) 33vw, 50vw" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .elements { margin-top: 36px; }
+  .el { border-top: 1px solid var(--line-light); padding-top: 20px; }
+  .el__num { font-family: var(--serif-en); color: var(--amber-deep); }
+  .el__title { font-family: var(--serif-en); font-size: 1.8rem; font-weight: 400; }
+  .el__sub { font-family: var(--serif-ja); font-size: .85rem; letter-spacing: .16em; color: var(--amber-deep); margin-bottom: 10px; }
+  .listen { gap: 56px; }
+  .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 32px; }
+  .gallery li { aspect-ratio: 3 / 4; overflow: hidden; }
+  .gallery :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) { .gallery { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+</style>

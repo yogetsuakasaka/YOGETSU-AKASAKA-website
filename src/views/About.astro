@@ -1,0 +1,80 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Enso from '../components/Enso.astro';
+import Icon from '../components/Icon.astro';
+import { t } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+
+import heroImg from '../assets/photos/stage-gesture.jpg';
+import portrait from '../assets/photos/portrait-smile.jpg';
+import handpan from '../assets/photos/handpan-forest.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).about;
+---
+<BaseLayout lang={lang} route="about" title={d.title} description={d.body[0]}>
+  <PageHero image={heroImg} title={d.title} sub={d.lead} position="50% 30%" />
+
+  <section class="section section--light">
+    <div class="wrap about">
+      <div class="about__portrait reveal">
+        <Picture src={portrait} alt="Yogetsu Akasaka" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 900px) 40vw, 100vw" />
+      </div>
+      <div class="about__text">
+        <p class="eyebrow reveal">Yogetsu Akasaka · 赤坂 陽月</p>
+        <h2 class="h-section reveal">{d.heading}</h2>
+        {d.body.map((p) => <p class="about__p reveal">{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow reveal">{d.highlightsTitle}</p>
+      <dl class="hl">
+        {d.highlights.map((h) => (
+          <div class="hl__row reveal">
+            <dt>{h.k}</dt>
+            <dd>{h.v}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="philo">
+    <Picture class="philo__img" src={handpan} alt="" formats={['avif', 'webp']} widths={[800, 1600]} sizes="100vw" />
+    <div class="wrap philo__inner reveal">
+      <Enso size={84} class="philo__enso" />
+      <p class="eyebrow">{d.philosophyTitle}</p>
+      <p class="philo__quote">{d.philosophy}</p>
+      <a class="btn btn--gold" href={href(lang, 'booking')}>Booking <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about { display: grid; gap: 48px; }
+  .about__portrait { aspect-ratio: 4 / 5; overflow: hidden; }
+  .about__portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: sepia(.12); }
+  .about__p { margin-top: 24px; line-height: 2.1; }
+  :global(html[lang='en']) .about__p { line-height: 1.8; }
+  @media (min-width: 900px) {
+    .about { grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }
+    .about__portrait { position: sticky; top: 110px; }
+  }
+  .hl { margin-top: 32px; border-top: 1px solid var(--line-dark); }
+  .hl__row { display: grid; gap: 4px 32px; padding: 22px 0; border-bottom: 1px solid var(--line-dark); }
+  .hl dt { font-family: var(--serif-en); font-size: 1.3rem; color: var(--amber-light); }
+  .hl dd { margin: 0; color: var(--muted-on-dark); }
+  @media (min-width: 760px) { .hl__row { grid-template-columns: 200px 1fr; align-items: baseline; } }
+  .philo { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(110px, 18vw, 200px); text-align: center; }
+  .philo :global(.philo__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(.4); }
+  .philo::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--ink), transparent 30%, transparent 70%, var(--ink)); }
+  .philo__inner { display: grid; justify-items: center; gap: 20px; }
+  .philo__inner :global(.philo__enso) { color: var(--amber-light); }
+  .philo__quote { font-family: var(--font-heading); font-size: clamp(1.4rem, 4.4vw, 2.2rem); line-height: 1.7; max-width: 22em; margin-bottom: 12px; }
+</style>

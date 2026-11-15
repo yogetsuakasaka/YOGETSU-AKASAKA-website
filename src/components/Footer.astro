@@ -1,0 +1,62 @@
+---
+import Enso from './Enso.astro';
+import Icon from './Icon.astro';
+import { t } from '../i18n/ui';
+import { href, navOrder, type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const socials = [
+  ['instagram', site.social.instagram, 'Instagram'],
+  ['youtube', site.social.youtube, 'YouTube'],
+  ['spotify', site.social.spotify, 'Spotify'],
+  ['x', site.social.x, 'X'],
+  ['facebook', site.social.facebook, 'Facebook'],
+] as const;
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap ftr__inner">
+    <div class="ftr__brand">
+      <Enso size={64} />
+      <div>
+        <p class="ftr__name">YOGETSU AKASAKA</p>
+        <p class="ftr__ja">赤坂 陽月</p>
+        <p class="ftr__tag">{d.footer.tagline}</p>
+      </div>
+    </div>
+    <nav class="ftr__nav" aria-label="Footer">
+      {navOrder.map((k) => <a href={href(lang, k)}>{d.nav[k]}</a>)}
+    </nav>
+    <div class="ftr__social">
+      {socials.map(([icon, url, label]) => (
+        <a href={url} target="_blank" rel="noopener" aria-label={label}><Icon name={icon} size={26} /></a>
+      ))}
+      <a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={26} /></a>
+    </div>
+  </div>
+  <div class="wrap ftr__base">
+    <p>© {year} Yogetsu Akasaka. {d.footer.rights}</p>
+    <a href={href(lang === 'ja' ? 'en' : 'ja', 'home')} hreflang={lang === 'ja' ? 'en' : 'ja'}>{d.ui.langSwitch}</a>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--ink); border-top: 1px solid var(--line-dark); padding-top: 64px; color: var(--muted-on-dark); }
+  .ftr__inner { display: grid; gap: 40px; }
+  .ftr__brand { display: flex; gap: 18px; align-items: center; color: var(--paper); }
+  .ftr__name { font-family: var(--serif-en); letter-spacing: .24em; font-size: 1.1rem; }
+  .ftr__ja { font-family: var(--serif-ja); letter-spacing: .4em; font-size: .8rem; color: var(--muted-on-dark); }
+  .ftr__tag { font-family: var(--serif-en); font-style: italic; color: var(--amber); margin-top: 4px; }
+  .ftr__nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; font-family: var(--serif-en); font-size: 1.05rem; }
+  .ftr__nav a { text-decoration: none; }
+  .ftr__nav a:hover, .ftr__social a:hover, .ftr__base a:hover { color: var(--amber-light); }
+  .ftr__social { display: flex; gap: 14px; flex-wrap: wrap; }
+  .ftr__social a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-dark); border-radius: 50%; }
+  .ftr__base { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 28px 36px; margin-top: 48px; border-top: 1px solid var(--line-dark); font-size: .8rem; }
+  @media (min-width: 900px) {
+    .ftr__inner { grid-template-columns: 1.3fr 1fr auto; align-items: start; }
+  }
+</style>

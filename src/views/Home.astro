@@ -1,0 +1,263 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Enso from '../components/Enso.astro';
+import { t } from '../i18n/ui';
+import { href, type Lang, type RouteKey } from '../i18n/utils';
+import { site, featuredOn } from '../data/site';
+import { splitEvents, formatDate, categoryLabel } from '../data/events';
+
+import heroImg from '../assets/photos/hero-lantern.jpg';
+import heroWide from '../assets/photos/live-red.jpg';
+import imgLive from '../assets/photos/stage-gesture.jpg';
+import imgWorkshop from '../assets/photos/workshop-group.jpg';
+import imgTalk from '../assets/photos/portrait-smile.jpg';
+import imgPresence from '../assets/photos/meditation-white.jpg';
+import imgClosing from '../assets/photos/handpan-forest.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).home;
+const { upcoming } = splitEvents();
+const offeringImgs = [imgLive, imgWorkshop, imgTalk];
+const videoHref = site.featuredVideoId
+  ? `https://www.youtube.com/watch?v=${site.featuredVideoId}`
+  : site.social.youtube;
+---
+<BaseLayout lang={lang} route="home">
+  <!-- Hero -->
+  <section class="hero">
+    <Picture class="hero__img hero__img--tall" src={heroImg} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <Picture class="hero__img hero__img--wide" src={heroWide} alt="" formats={['avif', 'webp']} widths={[1200, 1800, 2400]} sizes="100vw" loading="eager" />
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="wrap hero__inner">
+      <p class="hero__eyebrow">{d.eyebrow}</p>
+      <h1 class="hero__title">{d.title.split('\n').map((l) => <span>{l}</span>)}</h1>
+      <p class="hero__sub">{d.subtitle.split('\n').map((l) => <span>{l}</span>)}</p>
+      <div class="hero__ctas">
+        <a class="btn btn--gold hero__cta" href={href(lang, 'presence')}>
+          <span class="hero__cta-text"><strong>A Moment of Presence</strong><small>{d.ctaPresence}</small></span>
+          <span aria-hidden="true">›</span>
+        </a>
+        <a class="btn btn--ghost" href={videoHref} target="_blank" rel="noopener">
+          <Icon name="play" size={20} /> {d.ctaVideo}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 pillars -->
+  <section class="pillars section--light">
+    <ul class="wrap pillars__grid">
+      {d.pillars.map((p) => (
+        <li>
+          <a href={href(lang, p.key as RouteKey)} class="pillar">
+            <Icon name={p.icon} size={40} />
+            <span class="pillar__title">{p.title}</span>
+            <span class="pillar__sub">{p.sub}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Intro -->
+  <section class="section section--light intro">
+    <div class="wrap narrow reveal">
+      <p class="eyebrow">{d.introLabel}</p>
+      <h2 class="h-section">{d.introTitle}</h2>
+      <p class="intro__text">{d.intro}</p>
+      <a class="textlink" href={href(lang, 'about')}>About Yogetsu <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+
+  <!-- Offerings -->
+  <section class="section offerings">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">{d.offeringsLabel}</p>
+        <h2 class="h-section">{d.offeringsTitle}</h2>
+      </div>
+      <ul class="offer-list">
+        {d.offerings.map((o, i) => (
+          <li class="offer reveal">
+            <div class="offer__img">
+              <Picture src={offeringImgs[i]} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 900px) 50vw, 100vw" />
+            </div>
+            <div class="offer__body">
+              <span class="offer__num">0{i + 1}</span>
+              <h3 class="offer__title">{o.title}</h3>
+              <p class="offer__sub">{o.sub}</p>
+              <p class="muted">{o.text}</p>
+              <a class="textlink" href={href(lang, o.link as RouteKey)}>{t(lang).ui.learnMore} <Icon name="arrow" size={18} /></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Presence feature -->
+  <section class="presence">
+    <Picture class="presence__img" src={imgPresence} alt="" formats={['avif', 'webp']} widths={[800, 1400, 2200]} sizes="100vw" />
+    <div class="wrap presence__inner reveal">
+      <p class="eyebrow">{d.presenceLabel}</p>
+      <h2 class="h-display presence__title">{d.presenceTitle}</h2>
+      <p class="presence__text">{d.presenceText}</p>
+      <a class="btn btn--gold" href={href(lang, 'presence')}>{d.ctaPresence} <span aria-hidden="true">›</span></a>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="section section--ink2">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow">{d.eventsLabel}</p>
+        <h2 class="h-section">{d.eventsTitle}</h2>
+      </div>
+      {upcoming.length ? (
+        <ul class="ev-list">
+          {upcoming.slice(0, 3).map((e) => (
+            <li class="ev reveal">
+              <span class="ev__date">{formatDate(e, lang)}</span>
+              <span class="ev__cat">{categoryLabel[e.category][lang]}</span>
+              <span class="ev__title">{e.title[lang]}</span>
+              <span class="ev__place">{e.place[lang]}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="muted ev-empty reveal">{d.eventsEmpty}</p>
+      )}
+      <a class="textlink" href={href(lang, 'events')}>All events <Icon name="arrow" size={18} /></a>
+    </div>
+  </section>
+
+  <!-- Featured on -->
+  <section class="section featured">
+    <div class="wrap reveal">
+      <p class="eyebrow">{d.featuredLabel}</p>
+      <ul class="featured__list">
+        {featuredOn.map((f) => <li>{f}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="closing">
+    <Picture class="closing__img" src={imgClosing} alt="" formats={['avif', 'webp']} widths={[800, 1600]} sizes="100vw" />
+    <div class="wrap closing__inner reveal">
+      <Enso size={72} class="closing__enso" />
+      <h2 class="h-section">{d.closingTitle}</h2>
+      <p class="muted">{d.closingText}</p>
+      <div class="closing__ctas">
+        <a class="btn btn--gold" href={href(lang, 'booking')}>Booking <span aria-hidden="true">›</span></a>
+        <a class="btn btn--ghost" href={href(lang, 'presence')}>A Moment of Presence</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
+  .hero :global(.hero__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
+  .hero :global(.hero__img--tall) { object-position: 50% 30%; }
+  .hero :global(.hero__img--wide) { display: none; object-position: 20% 40%; }
+  .hero::after { content: ''; position: absolute; inset: 0; z-index: -2;
+    background: linear-gradient(180deg, rgba(14,13,11,.55) 0%, rgba(14,13,11,.05) 28%, rgba(14,13,11,.35) 55%, rgba(14,13,11,.95) 100%); }
+  .hero__glow { position: absolute; inset: auto -20% -10% -20%; height: 50%; z-index: -1;
+    background: radial-gradient(50% 60% at 50% 100%, rgba(200,137,58,.28), transparent 70%); animation: breathe 8s ease-in-out infinite; }
+  @keyframes breathe { 0%,100% { opacity: .6 } 50% { opacity: 1 } }
+  .hero__inner { padding-block: 120px 56px; }
+  .hero__eyebrow { font-family: var(--serif-en); font-size: 1.05rem; letter-spacing: .12em; color: var(--paper); opacity: .9; }
+  .hero__title { font-family: var(--serif-ja); font-weight: 400; font-size: clamp(2.3rem, 10vw, 4.6rem); line-height: 1.35; letter-spacing: .06em; margin: 14px 0 18px; }
+  :global(html[lang='en']) .hero__title { font-family: var(--serif-en); font-size: clamp(2.3rem, 9vw, 4.8rem); line-height: 1.12; letter-spacing: .01em; }
+  .hero__title span, .hero__sub span { display: block; }
+  .hero__sub { font-family: var(--serif-en); font-style: italic; font-size: clamp(1.15rem, 3.6vw, 1.45rem); line-height: 1.45; color: var(--muted-on-dark); }
+  .hero__ctas { display: grid; gap: 14px; margin-top: 36px; max-width: 420px; }
+  .hero__cta { justify-content: space-between; padding-inline: 28px 22px; min-height: 72px; text-align: center; }
+  .hero__cta-text { display: grid; flex: 1; line-height: 1.4; }
+  .hero__cta-text strong { font-family: var(--serif-en); font-weight: 500; font-size: 1.25rem; letter-spacing: .02em; }
+  .hero__cta-text small { font-size: .85rem; letter-spacing: .1em; }
+  @media (min-width: 900px) {
+    .hero :global(.hero__img--tall) { display: none; }
+    .hero :global(.hero__img--wide) { display: block; }
+    .hero::after { background: linear-gradient(270deg, rgba(14,13,11,.94) 0%, rgba(14,13,11,.7) 38%, rgba(14,13,11,.05) 70%), linear-gradient(180deg, rgba(14,13,11,.5), transparent 25%, transparent 75%, rgba(14,13,11,.7)); }
+    .hero { align-items: center; }
+    .hero__inner { max-width: 1400px; display: grid; justify-items: start; padding-left: max(var(--gutter), 52%); }
+    .hero__ctas { grid-template-columns: auto auto; max-width: none; justify-content: start; }
+  }
+
+  /* Pillars */
+  .pillars { background: var(--paper); color: var(--text-on-light); padding-block: 36px; }
+  .pillars__grid { display: grid; grid-template-columns: 1fr 1fr; }
+  .pillars__grid li { border-color: var(--line-light); border-style: solid; border-width: 0; }
+  .pillars__grid li:nth-child(odd) { border-right-width: 1px; }
+  .pillars__grid li:nth-child(-n+2) { border-bottom-width: 1px; }
+  .pillar { display: grid; justify-items: center; gap: 6px; padding: 26px 8px; text-decoration: none; transition: color .3s; }
+  .pillar:hover { color: var(--amber-deep); }
+  .pillar__title { font-family: var(--serif-en); font-size: 1.5rem; line-height: 1.2; margin-top: 6px; }
+  .pillar__sub { font-family: var(--serif-ja); font-size: .82rem; letter-spacing: .14em; color: var(--muted-on-light); }
+  @media (min-width: 900px) {
+    .pillars__grid { grid-template-columns: repeat(4, 1fr); }
+    .pillars__grid li { border-width: 0 1px 0 0 !important; }
+    .pillars__grid li:last-child { border-right-width: 0 !important; }
+  }
+
+  /* Intro */
+  .intro { padding-top: clamp(40px, 8vw, 96px); }
+  .intro__text { font-family: var(--serif-ja); font-size: clamp(1.02rem, 2.4vw, 1.2rem); line-height: 2.2; margin: 28px 0 32px; }
+  :global(html[lang='en']) .intro__text { font-family: var(--serif-en); font-size: clamp(1.2rem, 2.8vw, 1.45rem); line-height: 1.7; }
+
+  /* Offerings */
+  .offer-list { display: grid; gap: clamp(56px, 9vw, 110px); margin-top: 48px; }
+  .offer { display: grid; gap: 24px; align-items: center; }
+  .offer__img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; }
+  .offer__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
+  .offer:hover .offer__img :global(img) { transform: scale(1.04); }
+  .offer__num { font-family: var(--serif-en); color: var(--amber); letter-spacing: .1em; }
+  .offer__title { font-family: var(--serif-en); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 400; margin-top: 4px; }
+  .offer__sub { font-family: var(--serif-ja); font-size: .9rem; letter-spacing: .2em; color: var(--amber-light); margin-bottom: 16px; }
+  .offer__body .muted { margin-bottom: 22px; }
+  @media (min-width: 900px) {
+    .offer { grid-template-columns: 1fr 1fr; gap: 72px; }
+    .offer__img { aspect-ratio: 4 / 3; }
+    .offer:nth-child(even) .offer__img { order: 2; }
+  }
+
+  /* Presence */
+  .presence { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(110px, 18vw, 200px); }
+  .presence :global(.presence__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: grayscale(.2) sepia(.35) brightness(.55); }
+  .presence::after { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(80% 70% at 50% 50%, rgba(14,13,11,.35), rgba(14,13,11,.88)); }
+  .presence__inner { text-align: center; display: grid; justify-items: center; gap: 22px; max-width: 760px; }
+  .presence__title { font-size: clamp(2.3rem, 8vw, 4.6rem); }
+  .presence__text { color: var(--muted-on-dark); max-width: 34em; }
+
+  /* Events */
+  .ev-list { margin: 40px 0 32px; border-top: 1px solid var(--line-dark); }
+  .ev { display: grid; gap: 4px 20px; padding: 22px 0; border-bottom: 1px solid var(--line-dark); }
+  .ev__date { font-family: var(--serif-en); font-size: 1.15rem; color: var(--amber-light); }
+  .ev__cat { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+  .ev__title { font-family: var(--font-heading); font-size: 1.1rem; }
+  .ev__place { color: var(--muted-on-dark); font-size: .9rem; }
+  .ev-empty { margin: 32px 0; }
+  @media (min-width: 900px) {
+    .ev { grid-template-columns: 220px 140px 1fr auto; align-items: baseline; }
+  }
+
+  /* Featured */
+  .featured { padding-block: 64px; border-top: 1px solid var(--line-dark); }
+  .featured__list { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 24px;
+    font-family: var(--serif-en); font-size: clamp(1.05rem, 2.6vw, 1.35rem); letter-spacing: .06em; color: var(--muted-on-dark); }
+  .featured__list li { white-space: nowrap; }
+
+  /* Closing */
+  .closing { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(120px, 20vw, 220px); text-align: center; }
+  .closing :global(.closing__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: brightness(.45) saturate(.8); }
+  .closing::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, var(--ink), rgba(14,13,11,.3) 30%, rgba(14,13,11,.4) 70%, var(--ink)); }
+  .closing__inner { display: grid; justify-items: center; gap: 18px; }
+  .closing__inner :global(.closing__enso) { color: var(--amber-light); }
+  .closing__ctas { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 16px; }
+</style>

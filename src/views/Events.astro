@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { t } from '../i18n/ui';
+import { type Lang } from '../i18n/utils';
+import { splitEvents, formatDate, categoryLabel, type EventItem } from '../data/events';
+
+import heroImg from '../assets/photos/crowd.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).events;
+const { upcoming, past } = splitEvents();
+---
+<BaseLayout lang={lang} route="events" title={d.title} description={d.heading}>
+  <PageHero image={heroImg} title={d.title} sub={d.lead} />
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow reveal">{d.upcomingTitle}</p>
+      <h2 class="h-section reveal">{d.heading}</h2>
+      {upcoming.length ? (
+        <ul class="ev-list">{upcoming.map((e: EventItem) => (
+          <li class="ev reveal">
+            <span class="ev__date">{formatDate(e, lang)}</span>
+            <span class="ev__cat">{categoryLabel[e.category][lang]}</span>
+            <span class="ev__title">{e.url ? <a href={e.url} target="_blank" rel="noopener">{e.title[lang]}</a> : e.title[lang]}</span>
+            <span class="ev__place">{e.place[lang]}</span>
+          </li>
+        ))}</ul>
+      ) : (
+        <p class="muted empty reveal">{d.upcomingEmpty}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="wrap">
+      <p class="eyebrow reveal">{d.pastTitle}</p>
+      <h2 class="h-section reveal">{d.pastLead}</h2>
+      <ul class="ev-list ev-list--light">{past.map((e: EventItem) => (
+        <li class="ev reveal">
+          <span class="ev__date">{formatDate(e, lang)}</span>
+          <span class="ev__cat">{categoryLabel[e.category][lang]}</span>
+          <span class="ev__title">{e.title[lang]}</span>
+          <span class="ev__place">{e.place[lang]}</span>
+        </li>
+      ))}</ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ev-list { margin-top: 36px; border-top: 1px solid var(--line-dark); }
+  .ev { display: grid; gap: 4px 20px; padding: 22px 0; border-bottom: 1px solid var(--line-dark); }
+  .ev-list--light, .ev-list--light .ev { border-color: var(--line-light); }
+  .ev__date { font-family: var(--serif-en); font-size: 1.15rem; color: var(--amber-light); }
+  .ev-list--light .ev__date { color: var(--amber-deep); }
+  .ev__cat { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--stone); }
+  .ev__title { font-family: var(--font-heading); font-size: 1.1rem; }
+  .ev__place { color: var(--muted-on-dark); font-size: .9rem; }
+  .ev-list--light .ev__place { color: var(--muted-on-light); }
+  .empty { margin-top: 28px; }
+  @media (min-width: 900px) { .ev { grid-template-columns: 200px 130px 1fr auto; align-items: baseline; } }
+</style>

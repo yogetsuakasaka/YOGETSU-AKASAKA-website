@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Enso from '../components/Enso.astro';
+import { t } from '../i18n/ui';
+import { href, type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+import { events } from '../data/events';
+
+import heroImg from '../assets/photos/meditation-white.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).presence;
+const sessions = events.filter((e) => e.category === 'online' && e.date >= new Date().toISOString().slice(0, 10));
+const checkout = site.presenceCheckoutUrl;
+---
+<BaseLayout lang={lang} route="presence" title={d.title} description={d.intro}>
+  <PageHero image={heroImg} title={d.title} sub={d.lead} position="50% 40%" />
+
+  <section class="section">
+    <div class="wrap narrow reveal intro">
+      <Enso size={64} class="intro__enso" />
+      <h2 class="h-section">{d.heading}</h2>
+      <p class="lead">{d.intro}</p>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="wrap grid grid--2 for">
+      <div class="reveal">
+        <p class="eyebrow">{d.forTitle}</p>
+        <ul class="checks">
+          {d.forList.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">{d.flowTitle}</p>
+        <ol class="flow">
+          {d.flow.map((f) => (
+            <li>
+              <span class="flow__time">{f.time}</span>
+              <div>
+                <h3>{f.title} <small>{f.sub}</small></h3>
+                <p class="muted">{f.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="draft">{d.flowNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="register">
+    <div class="wrap grid grid--2 reg">
+      <div class="reveal">
+        <p class="eyebrow">{d.detailsTitle}</p>
+        <dl class="details">
+          {d.details.map((x) => (<div><dt>{x.k}</dt><dd>{x.v}</dd></div>))}
+        </dl>
+      </div>
+      <div class="card reveal">
+        <p class="eyebrow">{d.scheduleTitle}</p>
+        {sessions.length ? (
+          <ul class="sessions">{sessions.map((s) => <li>{s.date} — {s.title[lang]}</li>)}</ul>
+        ) : (
+          <p class="muted" style="margin:16px 0">{d.scheduleEmpty}</p>
+        )}
+        <div class="price"><span>{d.priceLabel}</span><strong>{d.pricePending}</strong></div>
+        {checkout ? (
+          <a class="btn btn--gold btn--block" href={checkout} rel="noopener">{d.cta}</a>
+        ) : (
+          <>
+            <a class="btn btn--gold btn--block" href={`${href(lang, 'booking')}?type=presence`}>{d.ctaPending}</a>
+            <p class="muted small">{d.pendingNote}</p>
+          </>
+        )}
+        <p class="pay">KOMOJU · Zoom</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--ink2">
+    <div class="wrap narrow">
+      <p class="eyebrow reveal">{d.faqTitle}</p>
+      <div class="faq">
+        {d.faq.map((f) => (
+          <details class="reveal">
+            <summary>{f.q}</summary>
+            <p class="muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .intro { display: grid; gap: 20px; justify-items: start; }
+  .intro :global(.intro__enso) { color: var(--amber-light); }
+  .for { gap: 56px; }
+  .checks { margin-top: 24px; display: grid; gap: 14px; }
+  .checks li { position: relative; padding-left: 30px; font-family: var(--font-heading); }
+  .checks li::before { content: ''; position: absolute; left: 0; top: .75em; width: 16px; height: 1px; background: var(--amber-deep); }
+  .flow { list-style: none; padding: 0; margin: 24px 0 12px; border-left: 1px solid var(--line-light); }
+  .flow li { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 0 0 22px 20px; position: relative; }
+  .flow li::before { content: ''; position: absolute; left: -5px; top: .6em; width: 9px; height: 9px; border-radius: 50%; background: var(--amber); }
+  .flow__time { font-family: var(--serif-en); color: var(--amber-deep); white-space: nowrap; }
+  .flow h3 { font-family: var(--serif-en); font-size: 1.35rem; font-weight: 400; line-height: 1.3; }
+  .flow small { font-family: var(--serif-ja); font-size: .8rem; letter-spacing: .1em; color: var(--muted-on-light); margin-left: 6px; }
+  .reg { gap: 48px; align-items: start; }
+  .details { margin-top: 24px; border-top: 1px solid var(--line-dark); }
+  .details div { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line-dark); }
+  .details dt { color: var(--amber-light); font-family: var(--font-heading); }
+  .details dd { margin: 0; color: var(--muted-on-dark); }
+  .card { background: linear-gradient(160deg, #221d17, #14120f); border: 1px solid rgba(200,137,58,.35); padding: 36px 28px; display: grid; gap: 14px; }
+  .price { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-block: 1px solid var(--line-dark); margin-bottom: 8px; }
+  .price strong { font-family: var(--serif-en); font-size: 1.6rem; font-weight: 400; color: var(--amber-light); }
+  .small { font-size: .85rem; }
+  .pay { font-size: .75rem; letter-spacing: .2em; color: var(--stone); text-align: center; }
+  .faq { margin-top: 24px; border-top: 1px solid var(--line-dark); }
+  .faq details { border-bottom: 1px solid var(--line-dark); }
+  .faq summary { cursor: pointer; padding: 20px 36px 20px 0; position: relative; list-style: none; font-family: var(--font-heading); font-size: 1.05rem; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: '+'; position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; color: var(--amber); transition: transform .3s; }
+  .faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+  .faq details p { padding-bottom: 20px; }
+</style>

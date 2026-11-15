@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { t } from '../i18n/ui';
+import { type Lang } from '../i18n/utils';
+import { site } from '../data/site';
+
+import heroImg from '../assets/photos/stage-blue.jpg';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang).booking;
+const f = d.form;
+const endpoint = site.bookingEndpoint;
+---
+<BaseLayout lang={lang} route="booking" title={d.title} description={d.intro}>
+  <PageHero image={heroImg} title={d.title} sub={d.lead} position="50% 25%" />
+
+  <section class="section section--light">
+    <div class="wrap book">
+      <div>
+        <h2 class="h-section reveal">{d.heading}</h2>
+        <p class="lead reveal" style="margin-top:20px">{d.intro}</p>
+
+        <form class="form reveal" method="post" action={endpoint || undefined} data-booking data-pending={endpoint ? undefined : 'true'}>
+          <label>
+            <span>{f.name} <em>{f.required}</em></span>
+            <input name="name" autocomplete="name" required />
+          </label>
+          <label>
+            <span>{f.org}</span>
+            <input name="organization" autocomplete="organization" />
+          </label>
+          <label>
+            <span>{f.email} <em>{f.required}</em></span>
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+          <fieldset>
+            <legend>{f.type} <em>{f.required}</em></legend>
+            <div class="chips">
+              {d.types.map((ty, i) => (
+                <label class="chip"><input type="radio" name="type" value={ty} required checked={i === 0} /><span>{ty}</span></label>
+              ))}
+              <label class="chip"><input type="radio" name="type" value="A Moment of Presence" /><span>A Moment of Presence</span></label>
+            </div>
+          </fieldset>
+          <div class="row">
+            <label><span>{f.date}</span><input name="date" /></label>
+            <label><span>{f.place}</span><input name="place" /></label>
+          </div>
+          <label><span>{f.budget}</span><input name="budget" /></label>
+          <label>
+            <span>{f.message} <em>{f.required}</em></span>
+            <textarea name="message" rows="6" required></textarea>
+          </label>
+          <!-- スパム対策（Cloudflare Turnstile）は接続時に追加 -->
+          <button class="btn btn--dark btn--block" type="submit">{f.submit}</button>
+          <p class="form__notice" role="status" hidden data-notice>{f.pending}</p>
+        </form>
+      </div>
+
+      <aside class="side">
+        <div class="side__block reveal">
+          <p class="eyebrow">{d.directTitle}</p>
+          <p class="muted" style="margin:10px 0 6px">{d.directText}</p>
+          <a class="mail" href={`mailto:${site.email}`}><Icon name="mail" size={22} /> {site.email}</a>
+        </div>
+        <div class="side__block reveal">
+          <p class="eyebrow">{d.epkTitle}</p>
+          <p class="muted" style="margin:10px 0 16px">{d.epkText}</p>
+          <span class="btn btn--outline-dark" aria-disabled="true">EPK — {d.epkPending}</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-booking]');
+  const notice = document.querySelector<HTMLElement>('[data-notice]');
+  // ?type=presence で講座を選択状態に
+  const type = new URLSearchParams(location.search).get('type');
+  if (form && type === 'presence') {
+    const r = form.querySelector<HTMLInputElement>('input[value="A Moment of Presence"]');
+    if (r) r.checked = true;
+  }
+  form?.addEventListener('submit', (e) => {
+    if (form.dataset.pending) {
+      e.preventDefault();
+      if (notice) notice.hidden = false;
+      notice?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+</script>
+
+<style>
+  .book { display: grid; gap: 64px; }
+  @media (min-width: 960px) { .book { grid-template-columns: 7fr 4fr; gap: 80px; } .side { padding-top: 120px; } }
+  .form { display: grid; gap: 22px; margin-top: 40px; }
+  .form label, .form fieldset { display: grid; gap: 8px; }
+  .form fieldset { border: 0; padding: 0; margin: 0; }
+  .form span, .form legend { font-size: .9rem; letter-spacing: .06em; color: var(--muted-on-light); }
+  .form em { font-style: normal; font-size: .7rem; color: var(--amber-deep); margin-left: 6px; letter-spacing: .1em; }
+  .form input:not([type='radio']), .form textarea {
+    width: 100%; font: inherit; color: var(--text-on-light); background: #fbf8f2;
+    border: 1px solid var(--line-light); border-radius: 2px; padding: 14px 16px; min-height: 52px;
+  }
+  .form input:focus, .form textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(200,137,58,.18); }
+  .row { display: grid; gap: 22px; }
+  @media (min-width: 640px) { .row { grid-template-columns: 1fr 1fr; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .chip { position: relative; display: inline-flex !important; }
+  .chip input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .chip span { display: inline-block; padding: 9px 16px; border: 1px solid var(--line-light); border-radius: 999px; color: var(--text-on-light) !important; font-size: .88rem !important; transition: all .2s; }
+  .chip input:checked + span { background: var(--ink); color: var(--paper) !important; border-color: var(--ink); }
+  .chip input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+  .form__notice { background: #fff4e3; border-left: 3px solid var(--amber); padding: 14px 16px; font-size: .92rem; }
+  .side { display: grid; gap: 48px; align-content: start; }
+  .mail { display: inline-flex; gap: 10px; align-items: center; font-family: var(--serif-en); font-size: 1.15rem; text-decoration: none; word-break: break-all; }
+  .mail:hover { color: var(--amber-deep); }
+</style>
