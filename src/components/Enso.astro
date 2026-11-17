@@ -1,16 +1,18 @@
 ---
 /**
- * ロゴマーク：三日月の円相（月）＋太陽 ＝「陽月」
- * 形は design/logo/generate.py で生成。variant で A-1〜A-3 を切り替え。
- * 月の色は currentColor、太陽は琥珀色のグラデーション。
+ * ロゴマーク「陽月」：円相の月（筆の入りとかすれ）＋太陽
+ * 形は design/logo/generate2.py で生成。variant で B-1〜B-4 を切り替え。
+ *  1: 円相の月＋内側に小さな太陽
+ *  2: 円相の月が太陽を抱く（サイトの既定）
+ *  3: 太陽の中に月（墨の円相）
+ *  4: 太陽の中に月（白い円相）
+ * 月の色は currentColor（3 は墨色固定）。
  */
 import paths from '../assets/logo-paths.json';
 
-interface Props { size?: number; class?: string; title?: string; variant?: 1 | 2 | 3 }
-const { size = 44, class: cls = '', title, variant = 3 } = Astro.props;
+interface Props { size?: number; class?: string; title?: string; variant?: 1 | 2 | 3 | 4 }
+const { size = 44, class: cls = '', title, variant = 2 } = Astro.props;
 const gid = `sun-${Math.random().toString(36).slice(2, 8)}`;
-const [s1x, s1y] = paths.sun1;
-const [s3x, s3y] = paths.sun3;
 ---
 <svg class={`enso ${cls}`} width={size} height={size} viewBox="-2 -2 104 104" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'}>
   {title && <title>{title}</title>}
@@ -21,13 +23,25 @@ const [s3x, s3y] = paths.sun3;
       <stop offset="1" stop-color="#A9662A" />
     </radialGradient>
   </defs>
-  {variant === 3 && <circle cx={s3x} cy={s3y} r="22" fill={`url(#${gid})`} />}
-  <path d={paths.moon} fill="currentColor" />
-  {variant === 1 && <circle cx={s1x} cy={s1y} r="8.5" fill="#D9A04F" />}
+  {variant === 1 && (
+    <>
+      <path d={paths.moon} fill="currentColor" />
+      <circle cx="58" cy="41" r="9" fill={`url(#${gid})`} />
+    </>
+  )}
   {variant === 2 && (
     <>
-      <circle cx={s1x} cy={s1y} r="8.5" fill={`url(#${gid})`} />
-      <circle cx={s1x} cy={s1y} r="12.5" fill="none" stroke="#D9A04F" stroke-opacity=".35" stroke-width=".6" />
+      <circle cx="55" cy="45" r="22" fill={`url(#${gid})`} />
+      <path d={paths.moon} fill="currentColor" />
+    </>
+  )}
+  {(variant === 3 || variant === 4) && (
+    <>
+      <circle cx="50" cy="50" r="48" fill={`url(#${gid})`} />
+      {variant === 4 && <circle cx="50" cy="50" r="38" fill="#7a4a1c" fill-opacity=".28" />}
+      <g transform="translate(50 50) scale(.74) translate(-50 -50)">
+        <path d={paths.moonFat} fill={variant === 3 ? '#1B1916' : '#F4EFE6'} fill-opacity={variant === 3 ? '.92' : '1'} />
+      </g>
     </>
   )}
 </svg>
