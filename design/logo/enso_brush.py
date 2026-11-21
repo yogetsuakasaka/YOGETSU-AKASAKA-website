@@ -27,7 +27,8 @@ def smooth_noise(n, scale, rng):
 
 def paint(seed=3, start_deg=150, sweep=338, R=0.36, wmax=0.115, bristles=110,
           dry_start=0.42, dry_power=1.6, wobble=0.025, tilt=-8, squash=0.965,
-          pressure=None):
+          pressure=None, blob=True, streak=0.0, floor=0.30, blur=1.5):
+    """blob: 起筆の墨溜まり / streak: 全体のかすれ量 / floor: 筆圧0のときの束の幅（0で先が尖る）"""
     rng = np.random.default_rng(seed); random.seed(seed)
     img = Image.new('L', (S, S), 0); dr = ImageDraw.Draw(img)
     cx = cy = S / 2; Rpx = R * S; W = wmax * S
@@ -54,31 +55,31 @@ def paint(seed=3, start_deg=150, sweep=338, R=0.36, wmax=0.115, bristles=110,
     for i in range(bristles):
         # 毛の位置：筆圧が弱いと束がまとまる（幅が狭い）
         wander = (smooth_noise(N, 220, rng) - 0.5) * W * 0.05
-        off = u[i] * W * (0.30 + 0.70 * p) + wander
+        off = u[i] * W * (floor + (1 - floor) * p) + (wander if floor > 0 else wander * p)
         bx = X + nx * off; by = Y + ny * off
         # 墨の減り方：時間と筆圧の積分
         used = np.cumsum(p) / N
-        ink = cap[i] - (used / used[-1]) ** dry_power * (1.35 - dry_start)
+        ink = cap[i] - (used / used[-1]) ** dry_power * (1.35 - dry_start) - (streak * (0.6 + 0.8 * rng.random()) if streak else 0)
         noise = smooth_noise(N, 90 + 160 * rng.random(), rng)   # 長い筋になるよう相関を長く
         on = (ink > 0.04) & (noise < np.clip((ink - 0.04) / 0.42, 0, 1) ** 0.7)
-        on[t < 0.02] = True
+        if blob: on[t < 0.02] = True
         rb = max(1.0, W / bristles)
         # 墨が多い毛は太く（隣と融合）、乾いた毛は細く → かすれの白い筋が見える
-        wid = np.maximum(1, (2 * rb * (0.45 + 1.25 * np.clip(ink, 0, 1) ** 0.8))).astype(int)
+        wid = np.maximum(1, (2 * rb * (0.45 + 1.25 * np.clip(ink, 0, 1) ** 0.8) * (0.35 + 0.65 * p if not blob else 1))).astype(int)
         for j in range(1, N):
             if on[j] and on[j - 1]:
                 dr.line([(bx[j - 1], by[j - 1]), (bx[j], by[j])], fill=255, width=int(wid[j]))
     # 起筆の墨だまり：やや大きい楕円＋ふち の乱れ
     sx, sy = X[0], Y[0]
     ang = math.atan2(dy[0], dx[0])
-    for k in range(10):
+    for k in range(10 if blob else 0):
         rad = W * (0.34 + 0.05 * rng.random())
         o = rng.normal(0, W * 0.04, 2)
         fwd = W * (0.05 + 0.35 * k / 10)          # 筆を置いてから進む方向へ流す
         ex = sx + fwd * math.cos(ang) + o[0]; ey = sy + fwd * math.sin(ang) + o[1]
         dr.ellipse([ex - rad, ey - rad, ex + rad, ey + rad], fill=255)
     # 和紙へのにじみ：少しぼかしてから二値化（輪郭が有機的になる）
-    img = img.filter(ImageFilter.GaussianBlur(1.5))
+    img = img.filter(ImageFilter.GaussianBlur(blur))
     arr = np.asarray(img, dtype=np.float32) / 255
     grain = np.asarray(Image.effect_noise((S, S), 40).filter(ImageFilter.GaussianBlur(0.8)), dtype=np.float32) / 255
     return (arr + (grain - 0.5) * 0.18) > 0.5
@@ -145,6 +146,18 @@ STYLES = {
     # E1 の三日月版：左（起筆側）を太く、右へ行くほど細く抜ける → 太陽と重ねると三日月に見える
     'E1c': dict(seed=7, start_deg=152, sweep=334, wmax=0.16, dry_start=0.40, tilt=-6,
                 pressure=lambda u: (0.55 + 0.45 * np.exp(-((u - 0.12) / 0.20) ** 2)) * (1 - 0.8 * np.clip((u - 0.35) / 0.65, 0, 1) ** 1.1)),
+    # 三日月の一筆（参考画像）：両端が尖り、中央が最も太い。全体にかすれの筋
+    'M1': dict(seed=12, start_deg=205, sweep=232, wmax=0.17, dry_start=0.75, dry_power=1.0, tilt=0, wobble=0.012,
+               blob=False, streak=0.32, floor=0.0, blur=1.0, bristles=150,
+               pressure=lambda u: np.sin(np.pi * u) ** 0.85 * (1 + 0.15 * np.sin(np.pi * u * 2 - 0.6))),
+    # 少し長く、太め（墨が多い）
+    'M2': dict(seed=31, start_deg=195, sweep=262, wmax=0.18, dry_start=0.85, dry_power=1.2, tilt=0, wobble=0.012,
+               blob=False, streak=0.18, floor=0.0, blur=1.1, bristles=150,
+               pressure=lambda u: np.sin(np.pi * u) ** 0.75),
+    # 細い毛の筋が主役（参考画像に最も近い乾いた筆）
+    'M3': dict(seed=44, start_deg=210, sweep=225, wmax=0.15, dry_start=0.7, dry_power=0.9, tilt=0, wobble=0.01,
+               blob=False, streak=0.48, floor=0.0, blur=0.8, bristles=170,
+               pressure=lambda u: np.sin(np.pi * u) ** 0.9),
     'E3': dict(seed=5, start_deg=158, sweep=322, wmax=0.085, dry_start=0.30, dry_power=1.15, tilt=-10, bristles=90),
 }
 
