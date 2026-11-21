@@ -142,6 +142,9 @@ STYLES = {
     # 終筆が起筆に重なって閉じる円
     'E2': dict(seed=21, start_deg=140, sweep=372, wmax=0.11, dry_start=0.62, dry_power=2.2, tilt=4),
     # 速く軽い筆。細めで、かすれが多い
+    # E1 の三日月版：左（起筆側）を太く、右へ行くほど細く抜ける → 太陽と重ねると三日月に見える
+    'E1c': dict(seed=7, start_deg=152, sweep=334, wmax=0.16, dry_start=0.40, tilt=-6,
+                pressure=lambda u: (0.55 + 0.45 * np.exp(-((u - 0.12) / 0.20) ** 2)) * (1 - 0.8 * np.clip((u - 0.35) / 0.65, 0, 1) ** 1.1)),
     'E3': dict(seed=5, start_deg=158, sweep=322, wmax=0.085, dry_start=0.30, dry_power=1.15, tilt=-10, bristles=90),
 }
 
