@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import Enso from '../components/Enso.astro';
+import Newsletter from '../components/Newsletter.astro';
 import { t } from '../i18n/ui';
 import { href, type Lang, type RouteKey } from '../i18n/utils';
 import { site, featuredOn } from '../data/site';
@@ -109,6 +110,8 @@ const videoHref = site.featuredVideoId
     </div>
   </section>
 
+  <Newsletter lang={lang} surface="dark" />
+
   <!-- Events -->
   <section class="section section--ink2">
     <div class="wrap">
@@ -156,7 +159,6 @@ const videoHref = site.featuredVideoId
       <p class="muted">{d.closingText}</p>
       <div class="closing__ctas">
         <a class="btn btn--gold" href={href(lang, 'booking')}>Booking <span aria-hidden="true">›</span></a>
-        <a class="btn btn--ghost" href={href(lang, 'presence')}>A Moment of Presence</a>
       </div>
     </div>
   </section>

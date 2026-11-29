@@ -21,6 +21,8 @@ export const site = {
   presenceCheckoutUrl: '',
   /** Booking フォームの送信先（未接続の間は空 → メール案内を表示） */
   bookingEndpoint: '',
+  /** メーリングリスト（Kit）フォーム送信先（未接続の間は空 → 準備中案内を表示） */
+  newsletterEndpoint: '',
 };
 
 /** Music ページに並べる YouTube 動画（EPK 2026 掲載分。タイトルは YouTube 公式情報） */

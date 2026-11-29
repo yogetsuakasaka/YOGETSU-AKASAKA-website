@@ -6,7 +6,7 @@ export type EventItem = {
   /** YYYY-MM-DD。月日が不明な実績は YYYY のみでよい */
   date: string;
   endDate?: string;
-  category: 'festival' | 'workshop' | 'retreat' | 'talk' | 'online';
+  category: 'festival' | 'workshop' | 'retreat' | 'talk' | 'online' | 'live';
   title: { ja: string; en: string };
   place: { ja: string; en: string };
   url?: string;
@@ -21,6 +21,12 @@ export const events: EventItem[] = [
     place: { ja: '韓国・安東', en: 'Andong, South Korea' },
   },
   {
+    date: '2026-05-24',
+    category: 'live',
+    title: { ja: '弘大禅院（Just Be）ライブ公演', en: 'Live Performance at Hongdae Seonwon (Just Be)' },
+    place: { ja: '韓国・ソウル', en: 'Seoul, South Korea' },
+  },
+  {
     date: '2026-05-03',
     category: 'workshop',
     title: {
@@ -28,6 +34,18 @@ export const events: EventItem[] = [
       en: 'A Living Zen Ceremony with Dambi Kim',
     },
     place: { ja: 'サンフランシスコ禅センター', en: 'San Francisco Zen Center' },
+  },
+  {
+    date: '2026',
+    category: 'live',
+    title: { ja: 'TEDx オープニング・パフォーマンス', en: 'TEDx Opening Performance' },
+    place: { ja: '日本・東京', en: 'Tokyo, Japan' },
+  },
+  {
+    date: '2026',
+    category: 'live',
+    title: { ja: 'エサレン研究所 出演', en: 'Esalen Institute Appearance' },
+    place: { ja: '米国・ビッグサー', en: 'Big Sur, California' },
   },
   {
     date: '2026',
@@ -60,12 +78,19 @@ export const events: EventItem[] = [
     place: { ja: '米国・ビッグサー', en: 'Big Sur, California' },
   },
   {
+    date: '2024-07-17',
+    endDate: '2024-07-18',
+    category: 'festival',
+    title: { ja: 'Colours of Ostrava（Cacao Stage / Fresh Stage）', en: 'Colours of Ostrava (Cacao Stage & Fresh Stage)' },
+    place: { ja: 'チェコ・オストラヴァ', en: 'Ostrava, Czech Republic' },
+  },
+  {
     date: '2023',
     endDate: '2024',
     category: 'festival',
     title: {
-      ja: 'SXSW 公式アーティスト／NASA 基調講演に特別出演',
-      en: 'SXSW Official Artist / Special appearance at the NASA keynote',
+      ja: 'SXSW 公式アーティスト／SXSW 2023 NASA 基調講演直前演奏',
+      en: 'SXSW Official Artist / Prelude performance before NASA’s keynote (SXSW 2023)',
     },
     place: { ja: '米国・オースティン', en: 'Austin, Texas' },
   },
@@ -77,6 +102,7 @@ export const categoryLabel = {
   retreat: { ja: 'リトリート', en: 'Retreat' },
   talk: { ja: '講演', en: 'Talk' },
   online: { ja: 'オンライン', en: 'Online' },
+  live: { ja: 'ライブ', en: 'Live' },
 } as const;
 
 /** 今日を基準に「今後」と「過去」に分ける（ビルド時に判定） */

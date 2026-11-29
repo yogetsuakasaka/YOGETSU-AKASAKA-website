@@ -13,6 +13,7 @@ const { lang } = Astro.props;
 const d = t(lang).booking;
 const f = d.form;
 const endpoint = site.bookingEndpoint;
+const typeKeys = ['live', 'workshop', 'talk', 'retreat', 'private', 'media', 'other'] as const;
 ---
 <BaseLayout lang={lang} route="booking" title={d.title} description={d.intro}>
   <PageHero image={heroImg} title={d.title} sub={d.lead} position="50% 25%" />
@@ -40,9 +41,9 @@ const endpoint = site.bookingEndpoint;
             <legend>{f.type} <em>{f.required}</em></legend>
             <div class="chips">
               {d.types.map((ty, i) => (
-                <label class="chip"><input type="radio" name="type" value={ty} required checked={i === 0} /><span>{ty}</span></label>
+                <label class="chip"><input type="radio" name="type" value={ty} data-type-key={typeKeys[i]} required checked={i === 0} /><span>{ty}</span></label>
               ))}
-              <label class="chip"><input type="radio" name="type" value="A Moment of Presence" /><span>A Moment of Presence</span></label>
+              <label class="chip"><input type="radio" name="type" value="A Moment of Presence" data-type-key="presence" /><span>A Moment of Presence</span></label>
             </div>
           </fieldset>
           <div class="row">
@@ -78,10 +79,10 @@ const endpoint = site.bookingEndpoint;
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-booking]');
   const notice = document.querySelector<HTMLElement>('[data-notice]');
-  // ?type=presence で講座を選択状態に
+  // ?type=presence / ?type=retreat / ?type=workshop 等で該当項目を選択状態に
   const type = new URLSearchParams(location.search).get('type');
-  if (form && type === 'presence') {
-    const r = form.querySelector<HTMLInputElement>('input[value="A Moment of Presence"]');
+  if (form && type) {
+    const r = form.querySelector<HTMLInputElement>(`input[data-type-key="${CSS.escape(type)}"]`);
     if (r) r.checked = true;
   }
   form?.addEventListener('submit', (e) => {

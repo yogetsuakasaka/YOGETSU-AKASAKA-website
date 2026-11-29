@@ -39,11 +39,11 @@
 |---|---|
 | `src/i18n/ui.ts` | **日英の文言はすべてここ**（ページ本文も含む） |
 | `src/i18n/utils.ts` | ページのパスと、日英ページの対応づけ |
-| `src/data/site.ts` | SNS、連絡先、代表動画、YouTube 動画一覧、決済リンク（空）、フォーム送信先（空） |
+| `src/data/site.ts` | SNS、連絡先、代表動画、YouTube 動画一覧、決済リンク（空）、フォーム／メルマガ送信先（空） |
 | `src/data/events.ts` | イベント。1件追加すれば Events ページとトップに反映される。日付が年しか分からないものは `YYYY` のみ |
 | `src/views/*.astro` | 各ページの見た目（日英で共通） |
 | `src/pages/` と `src/pages/en/` | URL を作る薄いファイル（`<View lang="ja" />` だけ） |
-| `src/components/` | Header（JP/EN 切替・全画面メニュー）、Footer、Enso（ロゴ）、Icon、PageHero |
+| `src/components/` | Header（JP/EN 切替・全画面メニュー）、Footer、Enso（ロゴ）、Icon、PageHero、Newsletter |
 | `src/styles/global.css` | 色・書体・余白の決まり（デザイントークン） |
 | `src/assets/photos/` | 写真（ビルド時に AVIF/WebP に自動変換） |
 | `design/logo/` | ロゴの生成スクリプトと全試作案 |
@@ -72,8 +72,8 @@ Home / About / Music / Workshops / A Moment of Presence (`/presence`) / Events /
 ## 7. 内容に関する事実（出典：EPK 2026・現行 Wix サイト）
 - 東京生まれ。2005年に路上のビートボックスで音楽活動を開始（ロンドン、シドニー、ニューヨーク）。2009年にライブルーピングに出会う。
 - 2015年、曹洞宗管長を務めた故・板橋興宗禅師のもとで得度し、2年半修行。2018年に東京で音楽活動を再開。
-- 「Heart Sutra Beatbox Remix」が800万回以上再生（YouTube 動画 ID `nvIGCMhjkvw`）。YouTube 登録者17.8万人、Instagram フォロワー2.86万人。
-- SXSW 公式アーティスト（2023・2024）。NASA の基調講演前のステージで演奏。
+- 「Heart Sutra Beatbox Remix」が単体900万回以上再生（YouTube 動画 ID `nvIGCMhjkvw`）。YouTube 登録者17.8万人、Instagram フォロワー2.86万人。
+- SXSW 公式アーティスト（2023・2024）。SXSW 2023 では NASA の基調講演直前のステージで演奏。2024年 Colours of Ostrava 出演、2026年は TEDx、San Francisco Zen Center、Esalen Institute、韓国・弘大禅院、河回フェスティバル等に出演。
 - ワークショップの正式名：**Voice of Zen / Zen in Motion / Zen Music Journey**
 - 講演：**What is Zen?**（講演とガイド付き瞑想）。ライブ：**Zen Experience with Handpan**
 - 依頼の窓口：bookings@yogetsuakasaka.com
@@ -81,10 +81,12 @@ Home / About / Music / Workshops / A Moment of Presence (`/presence`) / Events /
 
 ## 8. 未完了・確認待ち
 - 写真の差し替え：いまは Wix と EPK から取り込んだもの。Dropbox の元データは未取得。
-- A Moment of Presence の参加費・日程・録画の有無：未定（サイトでは「近日公開」と表示中）
-- Handpan & Live Looping Training の説明文：未定
+- A Moment of Presence：録画あり（7日間見逃し・分かち合い前停止）・最少催行3名・参加費2,500円（予定）を反映済み。開催日程と KOMOJU 決済リンクが未確定。
+- Handpan & Live Looping Training：内容未確定のため非表示（対象・形式確定後に再掲検討）。Living Zen Retreat は個別相談1枠に簡潔化済み。
+- メーリングリスト（Kit）の受け皿コンポーネント（`Newsletter.astro`）は実装済み、実送信先接続は承認待ち。
+- 試作 `preview` は `design/preview-archive/` へ退避済み。
 - 白い背景用のロゴ、題字（手書き）：未作成
-- GitHub、Cloudflare Pages、KOMOJU、フォーム送信：**すべて未接続（承認待ち）**
+- GitHub、Cloudflare Pages、KOMOJU、フォーム送信、Kit：**すべて未接続（承認待ち）**
 
 ## 9. 作業の進め方
 - 変更したら `npm run build` が通ることを確認する。

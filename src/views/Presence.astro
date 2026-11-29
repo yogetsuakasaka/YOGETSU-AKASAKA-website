@@ -2,8 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Enso from '../components/Enso.astro';
+import Newsletter from '../components/Newsletter.astro';
 import { t } from '../i18n/ui';
-import { href, type Lang } from '../i18n/utils';
+import { type Lang } from '../i18n/utils';
 import { site } from '../data/site';
 import { events } from '../data/events';
 
@@ -47,7 +48,7 @@ const checkout = site.presenceCheckoutUrl;
             </li>
           ))}
         </ol>
-        <p class="draft">{d.flowNote}</p>
+        <p class="flow-note muted">{d.flowNote}</p>
       </div>
     </div>
   </section>
@@ -72,14 +73,17 @@ const checkout = site.presenceCheckoutUrl;
           <a class="btn btn--gold btn--block" href={checkout} rel="noopener">{d.cta}</a>
         ) : (
           <>
-            <a class="btn btn--gold btn--block" href={`${href(lang, 'booking')}?type=presence`}>{d.ctaPending}</a>
+            <a class="btn btn--gold btn--block" href="#newsletter">{d.ctaPending}</a>
             <p class="muted small">{d.pendingNote}</p>
           </>
         )}
+        <p class="muted small">{d.minNote}</p>
         <p class="pay">KOMOJU · Zoom</p>
       </div>
     </div>
   </section>
+
+  <Newsletter lang={lang} surface="light" />
 
   <section class="section section--ink2">
     <div class="wrap narrow">
@@ -109,6 +113,7 @@ const checkout = site.presenceCheckoutUrl;
   .flow__time { font-family: var(--serif-en); color: var(--amber-deep); white-space: nowrap; }
   .flow h3 { font-family: var(--serif-en); font-size: 1.35rem; font-weight: 400; line-height: 1.3; }
   .flow small { font-family: var(--serif-ja); font-size: .8rem; letter-spacing: .1em; color: var(--muted-on-light); margin-left: 6px; }
+  .flow-note { font-size: .86rem; }
   .reg { gap: 48px; align-items: start; }
   .details { margin-top: 24px; border-top: 1px solid var(--line-dark); }
   .details div { display: grid; grid-template-columns: 7.5em 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line-dark); }

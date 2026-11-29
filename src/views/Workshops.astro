@@ -48,15 +48,9 @@ const d = t(lang).workshops;
       <div>
         <p class="eyebrow reveal">{d.retreatSub}</p>
         <h2 class="h-section reveal">{d.retreatTitle}</h2>
-        <p class="muted reveal" style="margin:20px 0 28px">{d.retreatText}</p>
-        <ul class="plans">
-          {d.retreatPlans.map((r) => (
-            <li class="reveal">
-              <div class="plans__head"><h3>{r.title}</h3><span>{r.meta}</span></div>
-              <p class="muted">{r.items}</p>
-            </li>
-          ))}
-        </ul>
+        <p class="muted reveal" style="margin:20px 0 16px">{d.retreatText}</p>
+        <p class="muted reveal" style="margin:0 0 28px">{d.retreatNote}</p>
+        <a class="btn btn--ghost reveal" href={`${href(lang, 'booking')}?type=retreat`}>{d.retreatCta} <Icon name="arrow" size={18} /></a>
       </div>
     </div>
   </section>
@@ -70,9 +64,7 @@ const d = t(lang).workshops;
         <p class="eyebrow reveal">{d.privateSub}</p>
         <h2 class="h-section reveal">{d.privateTitle}</h2>
         <p class="muted reveal" style="margin:20px 0 36px">{d.privateText}</p>
-        <h3 class="sub-h reveal">{d.trainingTitle}</h3>
-        <p class="muted reveal" style="margin:10px 0 36px">{d.trainingText}</p>
-        <a class="btn btn--gold reveal" href={href(lang, 'booking')}>{d.cta} <Icon name="arrow" size={18} /></a>
+        <a class="btn btn--gold reveal" href={`${href(lang, 'booking')}?type=workshop`}>{d.cta} <Icon name="arrow" size={18} /></a>
       </div>
     </div>
   </section>
@@ -91,10 +83,4 @@ const d = t(lang).workshops;
     .split { grid-template-columns: 5fr 6fr; gap: 80px; }
     .split--rev .split__img { order: 2; }
   }
-  .plans { border-top: 1px solid var(--line-dark); }
-  .plans li { padding: 18px 0; border-bottom: 1px solid var(--line-dark); }
-  .plans__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-  .plans h3 { font-family: var(--serif-en); font-size: 1.4rem; font-weight: 400; }
-  .plans__head span { color: var(--amber-light); font-size: .88rem; }
-  .sub-h { font-family: var(--serif-en); font-size: 1.5rem; font-weight: 400; }
 </style>

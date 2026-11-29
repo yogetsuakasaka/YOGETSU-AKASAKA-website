@@ -1,6 +1,5 @@
 /**
  * 日英の文言。ページ本文もここで一元管理する（後でCMSに移行可能）。
- * 【下書き】と付いた箇所は、ご本人の確認が必要な仮の文章。
  */
 import type { Lang } from './utils';
 
@@ -65,7 +64,7 @@ const ja = {
       {
         title: 'Workshops',
         sub: 'ワークショップ',
-        text: '呼吸・声・身体の動きを通して、自分を癒し、表現し、発見する体験型セッション。禅の教えと創造的な実践を組み合わせます。',
+        text: '呼吸・声・身体の動きを通して、自分を調え、表現し、発見する体験型セッション。禅の教えと創造的な実践を組み合わせます。',
         link: 'workshops',
       },
       {
@@ -78,12 +77,12 @@ const ja = {
     presenceLabel: 'Online Program',
     presenceTitle: 'A Moment of Presence',
     presenceText:
-      '呼吸・声・瞑想による60分のオンラインプログラム。Zoomで世界のどこからでも参加でき、日本語と英語の回があります。',
+      '禅の短い話、自然な呼吸、声、そして静けさを分かち合う60分のオンラインプログラム。Zoom で世界のどこからでも参加でき、日本語の回・英語の回を別日程で開催します（7日間の見逃し録画視聴つき）。',
     eventsLabel: 'Upcoming',
     eventsTitle: '今後の予定',
     eventsEmpty: '新しい予定は近日発表します。最新情報は Instagram でもお知らせしています。',
     stats: [
-      { n: '8M+', l: '「般若心経ビートボックス」再生回数' },
+      { n: '9M+', l: '「般若心経ビートボックス」再生回数' },
       { n: '178K', l: 'YouTube チャンネル登録者' },
       { n: '28.6K', l: 'Instagram フォロワー' },
       { n: '2023–24', l: 'SXSW 公式アーティスト' },
@@ -99,16 +98,16 @@ const ja = {
     body: [
       '赤坂陽月（Yogetsu Akasaka）は東京生まれの禅僧であり、ビートボクサー、ハンドパン奏者、ライブルーピング・アーティスト。古くからの伝統と現代のサウンドスケープをつなぐ表現を続けています。',
       '透明なハンドパンの旋律、リズミカルなビートボックス、そしてお経の響き。それらをその場で重ねていく即興のライブルーピングは、「一瞬一瞬を一期一会として大切にする」という禅の精神そのものです。演奏は聴く人を、自分自身への気づきと内なる平穏への旅へと導きます。',
-      'コロナ禍に公開した「般若心経ビートボックス・リミックス」が YouTube で世界中に広まり、800万回以上の再生を記録。これをきっかけに活動は世界へ広がり、Wonderfruit（タイ）、Shambala（英国）、Colours of Ostrava（チェコ）、SXSW（米国）など各国のフェスティバルに出演。SXSW には2023年・2024年と公式アーティストとして出演し、NASA の基調講演にも特別出演して、聴衆を「内なる宇宙」への旅へと誘いました。',
+      'コロナ禍に公開した「般若心経ビートボックス・リミックス」が YouTube で世界中に広まり、900万回以上の再生を記録。これをきっかけに活動は世界へ広がり、Wonderfruit（タイ）、Shambala（英国）、Colours of Ostrava（チェコ）、SXSW（米国）など各国のフェスティバルに出演。SXSW には2023年・2024年と公式アーティストとして出演し、SXSW 2023 では NASA の基調講演直前のステージで演奏して大きな反響を呼びました。',
       '世界各地のウェルネス・カンファレンスでも、Voice Meditation や Active Meditation などのセッションを開催。呼吸法と、その瞬間に生まれる即興音楽を組み合わせ、参加者が「今ここ」に意識を向け、自分自身とつながり直し、声と身体の動きが持つ力を体感できる場をつくっています。',
     ],
     highlightsTitle: 'Highlights',
     highlights: [
-      { k: 'SXSW', v: '公式アーティスト（2023・2024）／NASA 基調講演に特別出演' },
-      { k: 'YouTube', v: '般若心経ビートボックス・リミックスが800万回以上再生／登録者17.8万人' },
-      { k: 'Media', v: 'NHK WORLD-JAPAN／VICE／AFP ほか' },
-      { k: 'Festivals', v: 'Wonderfruit／Shambala／Colours of Ostrava／BaliSpirit／Envision ほか' },
-      { k: 'Wellness', v: 'Esalen Institute／Spirit Rock／San Francisco Zen Center ほか' },
+      { k: 'SXSW', v: '公式アーティスト（2023・2024）／SXSW 2023 NASA 基調講演直前に演奏' },
+      { k: 'YouTube', v: '「般若心経ビートボックス・リミックス」単体900万回以上再生／登録者17.8万人' },
+      { k: 'Media', v: 'NHK WORLD-JAPAN（DIRECT TALK）／VICE／AFP／聯合ニュース（韓国）／Harper’s BAZAAR Korea ほか' },
+      { k: 'Festivals', v: 'Wonderfruit／Shambala／Colours of Ostrava／BaliSpirit／Envision／河回フェスティバル ほか' },
+      { k: 'Wellness', v: 'Esalen Institute／Spirit Rock／San Francisco Zen Center／TEDx ほか' },
     ],
     storyTitle: 'Story',
     story: [
@@ -116,8 +115,9 @@ const ja = {
       { y: '2009', t: 'ライブルーピングに出会う。ビートボックスを重ねてその場で音楽をつくり、「一期一会の奇跡」を生む表現を追求。世界8都市で演奏。' },
       { y: '2015', t: '曹洞宗管長を務めた故・板橋興宗禅師のもとで得度し、禅僧に。師の寺で2年半の修行を積む。' },
       { y: '2018–', t: '東京に戻り、再びマイクを手に。般若心経とライブルーピングを融合し、お経・ビートボックス・ハンドパン・多重の声による独自の音楽をつくり始める。' },
-      { y: '2020–', t: 'コロナ禍に「般若心経ビートボックス・リミックス」が世界で800万回以上再生。瞑想や心の安らぎ、不眠の緩和に役立ったという声が世界中から寄せられる。' },
-      { y: '2023–24', t: 'SXSW の公式アーティストに2年連続で選出。NASA の基調講演前のステージでの演奏が大きな反響を呼ぶ。' },
+      { y: '2020–', t: 'コロナ禍に公開した「般若心経ビートボックス・リミックス」が世界で900万回以上再生。静かな時間や瞑想のきっかけになったという声が世界中から寄せられる。' },
+      { y: '2023–24', t: 'SXSW の公式アーティストに2年連続で選出（2023年は NASA 基調講演直前のステージで演奏）。2024年にはチェコの音楽フェス Colours of Ostrava にも出演。' },
+      { y: '2025–26', t: 'サンフランシスコ禅センター、エサレン研究所、TEDx、韓国・弘大禅院や河回フェスティバルなど、米国・日本・韓国へと活動の場を広げる。' },
     ],
     philosophyTitle: 'Philosophy',
     philosophy: '一期一会 ── この音は、この瞬間にしか生まれない。',
@@ -142,8 +142,11 @@ const ja = {
     stageTitle: 'On Stage',
     mediaTitle: 'Media',
     media: [
-      { label: 'NHK WORLD-JAPAN', sub: 'テレビ番組', url: 'https://www3.nhk.or.jp/nhkworld/en/shows/2105221/' },
+      { label: 'NHK WORLD-JAPAN', sub: 'DIRECT TALK（テレビ番組）', url: 'https://www3.nhk.or.jp/nhkworld/en/shows/2105221/' },
       { label: 'Audiotalks Podcast', sub: 'Sacred Songs（インタビュー）', url: 'https://audiotalks.podigee.io/52-sacred-songs-yogetsu-akasaka' },
+      { label: 'Yonhap News Agency', sub: '韓国・聯合ニュース インタビュー（2026年5月）', url: 'https://www.yna.co.kr/view/AKR20260527165200005' },
+      { label: 'BBS Buddhist Broadcasting', sub: '韓国・BBS 仏教放送 公式オンライン動画（2026年5月）', url: 'https://www.youtube.com/watch?v=SJjaR-zysAA' },
+      { label: 'Harper’s BAZAAR Korea', sub: '韓国カルチャー誌 掲載記事（2026年11月）', url: 'https://www.harpersbazaar.co.kr/article/1912598' },
     ],
   },
   workshops: {
@@ -151,7 +154,7 @@ const ja = {
     lead: 'ワークショップ',
     heading: '呼吸と声で、自分に還る',
     intro:
-      '自分を癒し、表現し、発見するための体験型セッション。禅の教えと創造的な実践を組み合わせ、内なる成長と外への変化を促します。企業研修、寺院、フェスティバル、リトリートなど、場に合わせて内容を構成します。',
+      '自分を調え、表現し、発見するための体験型セッション。禅の教えと創造的な実践を組み合わせ、内なる静けさと表現力を育みます。企業研修、寺院、フェスティバル、リトリートなど、場に合わせて内容を構成します。',
     programs: [
       {
         title: 'Voice of Zen',
@@ -168,25 +171,21 @@ const ja = {
       {
         title: 'Zen Music Journey',
         sub: '音の旅',
-        text: '呼吸法で身体をゆるめ、その場で生まれる声とハンドパンの響きに身をゆだねるサウンドジャーニー。深い瞑想と癒しへと誘います。',
+        text: '呼吸法で身体をゆるめ、その場で生まれる声とハンドパンの響きに身をゆだねるサウンドジャーニー。深い瞑想と静けさへと誘います。',
         meta: 'Breathwork & Sound Journey on Live-Looping',
       },
     ],
     retreatTitle: 'Living Zen Retreat',
-    retreatSub: 'Dambi Kim と共に',
+    retreatSub: 'リトリートのご相談 · with Dambi Kim',
     retreatText:
       '茶、香、坐禅、呼吸、声を「今ここ」への入り口とする、実践型のリトリート。禅を概念ではなく、身体で生きる体験として味わいます。',
-    retreatPlans: [
-      { title: 'A Taste of Living Zen', meta: '半日（5〜6時間）', items: '茶礼／呼吸と声のワーク／香の儀式／Zen Movement' },
-      { title: 'Embodied Zen Practice', meta: '2〜3日', items: '坐禅／お香づくり／香道／茶礼／精進料理／Zen Sound Performance／禅の教え' },
-      { title: 'A Complete Cycle', meta: '7日間', items: '到着と調え → 香と無常 → 身体と呼吸 → 禅の教え → 食の実践 → 統合 → 坐禅と静かな旅立ち' },
-    ],
+    retreatNote:
+      '半日プログラムから複数日の滞在型まで、目的・人数・開催地（寺院・ホテル・企業・海外など）に合わせて内容を個別にご提案します。まずはお気軽にご相談ください。',
+    retreatCta: 'リトリートを相談する',
     privateTitle: '1:1 Sessions',
     privateSub: '個人セッション',
     privateText:
       '呼吸法、声の活性化、432Hz ハンドパンの響きを組み合わせた個人セッション。一人ひとりの声の振動に寄り添い、思考を静め、身体本来の知性とつながり直す時間です。',
-    trainingTitle: 'Handpan & Live Looping Training',
-    trainingText: 'ハンドパン演奏とライブルーピングの技術を学ぶトレーニング。【下書き】内容は確認後に掲載します。',
     cta: 'ワークショップを相談する',
   },
   presence: {
@@ -203,36 +202,38 @@ const ja = {
       '国や言語を越えて、静かな時間を分かち合いたい',
     ],
     flowTitle: 'Program',
-    flowNote: '【下書き】構成は内容確定後に更新します。',
+    flowNote: '※ 無理な呼吸法や息止めは行いません。声はマイクをオフにしたまま試せます。',
     flow: [
-      { time: '10 min', title: 'Arrival', sub: '到着と調え', text: '画面越しに場をととのえ、身体の力を抜く。' },
-      { time: '15 min', title: 'Breath', sub: '呼吸', text: '呼吸法で神経系を落ち着かせ、内側に意識を向ける。' },
-      { time: '15 min', title: 'Voice', sub: '声', text: 'お経と OM の響きで、声の振動を全身で感じる。' },
-      { time: '15 min', title: 'Stillness', sub: '静けさ', text: 'ハンドパンの生演奏に包まれて、静かに坐る。' },
-      { time: '5 min', title: 'Return', sub: '日常へ', text: '気づきを分かち合い、日常へ戻る。' },
+      { time: '10 min', title: 'Arrival', sub: '到着と調え', text: '画面越しに場をととのえ、肩の力を抜いて呼吸に意識を向けます。' },
+      { time: '15 min', title: 'Zen Reflection', sub: '禅の短い話', text: '日々の変化や忙しさの中で立ち止まるための、禅の視点と短いお話を分かち合います。' },
+      { time: '25 min', title: 'Breath, Voice & Stillness', sub: '呼吸・声・静けさ', text: '自然な呼吸と無理のない声の実践から、静かに座る時間へ。聴くだけの参加も歓迎です。' },
+      { time: '10 min', title: 'Integration & Sharing', sub: '振り返りと分かち合い', text: '録画を停止したあと、感じたことを任意で分かち合い、穏やかに日常へ戻ります。' },
     ],
     detailsTitle: 'Details',
     details: [
-      { k: '形式', v: 'Zoom によるライブ配信（カメラのオン・オフは自由）' },
-      { k: '時間', v: '60分' },
-      { k: '言語', v: '日本語の回／英語の回' },
-      { k: '参加費', v: '近日公開' },
+      { k: '形式', v: 'Zoom ライブ配信（60分・カメラのオン／オフ自由）' },
+      { k: '録画・見逃し', v: '録画あり（購入者限定・7日間視聴予定）。陽月の話・声・ガイド実践のみを収録し、最後の分かち合い前に録画を停止します。' },
+      { k: '言語', v: '日本語の回／英語の回（別日程）' },
+      { k: '参加費', v: '2,500円（予定・税込）' },
+      { k: '催行条件', v: '各回 有料申込3名以上で催行（3名未満の場合は開催を見送り全額返金）' },
       { k: '必要なもの', v: 'Zoom が使える端末、静かに座れる場所、イヤホン推奨' },
     ],
     scheduleTitle: 'Schedule',
     scheduleEmpty: '次回の日程は近日公開します。',
     priceLabel: '参加費',
-    pricePending: '近日公開',
+    pricePending: '¥2,500（予定）',
     cta: 'お申し込み',
     ctaPending: '先行案内を受け取る',
-    pendingNote: 'お申し込みの受付は準備中です。先行案内をご希望の方はご連絡ください。',
+    pendingNote: 'お申し込みの受付は準備中です。下の先行案内（ニュースレター）にご登録いただくと、次回日程を優先してお知らせします。',
+    minNote: '※ 申込締切時点で各回の有料申込が3名未満の場合は開催を見送り、参加費を全額返金します。',
     faqTitle: 'FAQ',
     faq: [
       { q: '瞑想の経験がなくても参加できますか？', a: 'はい。初めての方にも分かりやすく進めます。' },
       { q: 'カメラはオンにする必要がありますか？', a: 'いいえ。オフのままでも参加いただけます。' },
       { q: '声を出すのが恥ずかしいのですが。', a: 'ご自身のペースで大丈夫です。聴いているだけでも響きを感じられます。' },
       { q: '申込後の流れを教えてください。', a: 'お支払い完了後、Zoom の参加リンクをメールでお送りします。' },
-      { q: '録画はありますか？', a: '【下書き】録画配信の有無は確定後にお知らせします。' },
+      { q: '録画はありますか？', a: 'はい。陽月の話・声・ガイド実践を収録し、最後の分かち合いの前に録画を停止します。購入者限定で7日間の見逃し視聴をご案内する予定です（参加者の映像や発言は収録しません）。' },
+      { q: '最少催行人数やキャンセル規定はありますか？', a: '各回とも有料申込3名以上で催行します。締切時点で3名未満の場合は開催を見送り、参加費を全額返金します。詳細なキャンセル規定および特定商取引法に基づく表記は、募集開始時の申込画面に明示します。' },
     ],
   },
   events: {
@@ -274,8 +275,19 @@ const ja = {
       'サウンドチェック：15分（ハウリング防止のため十分な確認が必要）',
     ],
   },
+  newsletter: {
+    eyebrow: 'Mailing List · Free Audio',
+    title: 'まず5分、自分の呼吸と声に戻る。',
+    text: 'ニュースレターにご登録いただいた方へ、日常で聴ける短い呼吸・声のガイド音声（準備中）と、「A Moment of Presence」次回開催の先行案内をお届けします。',
+    emailLabel: 'メールアドレス',
+    placeholder: 'your@email.com',
+    submit: '先行案内・無料音声を受け取る',
+    note: '月1〜2回程度の配信予定・いつでも解除できます（日本語／英語対応）。',
+    pending:
+      'メーリングリスト（Kit）は現在接続準備中です。受付開始前の先行案内をご希望の方は、Instagram（@yochanting）または bookings@yogetsuakasaka.com までご連絡ください。',
+  },
   footer: {
-    tagline: 'Music for Transformation',
+    tagline: 'From Rhythm to Stillness',
     rights: 'All rights reserved.',
   },
 };
@@ -335,7 +347,7 @@ const en: Dict = {
       {
         title: 'Workshops',
         sub: 'Breath · Voice · Movement',
-        text: 'Interactive sessions that cultivate self-healing, self-expression and self-discovery, blending Zen teachings with creative practice for inner growth and outward transformation.',
+        text: 'Interactive sessions that cultivate grounding, self-expression and self-discovery, blending Zen teachings with creative practice for inner clarity and outward expression.',
         link: 'workshops',
       },
       {
@@ -348,12 +360,12 @@ const en: Dict = {
     presenceLabel: 'Online Program',
     presenceTitle: 'A Moment of Presence',
     presenceText:
-      'A 60-minute online program of breath, voice and meditation. Join live on Zoom from anywhere in the world, with sessions in English and Japanese.',
+      'A 60-minute live Zoom program of short Zen reflection, gentle breathing, voice and stillness — held separately in English and Japanese, with 7-day replay access.',
     eventsLabel: 'Upcoming',
     eventsTitle: 'Upcoming Events',
     eventsEmpty: 'New dates will be announced soon. Follow on Instagram for the latest updates.',
     stats: [
-      { n: '8M+', l: 'views of Heart Sutra Beatbox Remix' },
+      { n: '9M+', l: 'views of Heart Sutra Beatbox Remix' },
       { n: '178K', l: 'YouTube subscribers' },
       { n: '28.6K', l: 'Instagram followers' },
       { n: '2023–24', l: 'SXSW Official Artist' },
@@ -369,16 +381,16 @@ const en: Dict = {
     body: [
       'Yogetsu Akasaka, born in Tokyo, is a beatboxer, handpan player, live-looping artist and Zen Buddhist priest whose work bridges ancient traditions and modern soundscapes.',
       'Combining ethereal handpan melodies, rhythmic beatboxing and Buddhist chant, Yogetsu creates transformative, improvised live-looping music that embodies the Zen philosophy of treasuring each moment as a once-in-a-lifetime experience. His performances guide audiences on a journey of self-discovery and inner peace.',
-      'During the pandemic, his Heart Sutra Beatbox Remix went viral on YouTube, reaching over 8 million views worldwide. This propelled a global career, with performances at festivals such as Wonderfruit (Thailand), Shambala (UK), Colours of Ostrava (Czech Republic) and SXSW (USA) — where, in 2023 and 2024, he performed as an official artist, including a special appearance at NASA’s keynote, guiding the audience on an inner-space journey.',
-      'Yogetsu also shares his fusion of music and mindfulness at wellness conferences around the world, offering sessions such as Voice Meditation and Active Meditation. Each integrates breathwork with improvised music created in the moment, inviting participants to tune into the here and now and experience the therapeutic power of the human voice and movement.',
+      'During the pandemic, his Heart Sutra Beatbox Remix went viral on YouTube, reaching over 9 million views worldwide. This propelled a global career, with performances at festivals such as Wonderfruit (Thailand), Shambala (UK), Colours of Ostrava (Czech Republic) and SXSW (USA) — where, in 2023 and 2024, he performed as an official artist, including a prelude performance immediately before NASA’s James Webb Space Telescope keynote at SXSW 2023.',
+      'Yogetsu also shares his fusion of music and mindfulness at wellness conferences around the world, offering sessions such as Voice Meditation and Active Meditation. Each integrates breathwork with improvised music created in the moment, inviting participants to tune into the here and now and experience the resonant power of the human voice and movement.',
     ],
     highlightsTitle: 'Highlights',
     highlights: [
-      { k: 'SXSW', v: 'Official artist (2023, 2024) / Special appearance at the NASA keynote' },
-      { k: 'YouTube', v: 'Heart Sutra Beatbox Remix — 8M+ views / 178K subscribers' },
-      { k: 'Media', v: 'NHK WORLD-JAPAN / VICE / AFP and more' },
-      { k: 'Festivals', v: 'Wonderfruit / Shambala / Colours of Ostrava / BaliSpirit / Envision and more' },
-      { k: 'Wellness', v: 'Esalen Institute / Spirit Rock / San Francisco Zen Center and more' },
+      { k: 'SXSW', v: 'Official artist (2023 & 2024) / Prelude performance before NASA’s keynote at SXSW 2023' },
+      { k: 'YouTube', v: 'Heart Sutra Beatbox Remix — 9M+ views / 178K subscribers' },
+      { k: 'Media', v: 'NHK WORLD-JAPAN (DIRECT TALK) / VICE / AFP / Yonhap News Agency / Harper’s BAZAAR Korea and more' },
+      { k: 'Festivals', v: 'Wonderfruit / Shambala / Colours of Ostrava / BaliSpirit / Envision / Hahoe Festival and more' },
+      { k: 'Wellness', v: 'Esalen Institute / Spirit Rock / San Francisco Zen Center / TEDx and more' },
     ],
     storyTitle: 'Story',
     story: [
@@ -386,8 +398,9 @@ const en: Dict = {
       { y: '2009', t: 'Discovers live-looping, creating improvised music by looping his beatbox — believing spontaneous creation can produce once-in-a-lifetime miracles. Performs in eight cities worldwide.' },
       { y: '2015', t: 'Ordained as a Zen Buddhist monk by the late Zen Master Kōshū Itabashi, former Head Abbot of the Sōtō Zen School, and trains under him for 2.5 years at his monastery.' },
       { y: '2018–', t: 'Returns to Tokyo and picks up the microphone again, merging the Heart Sutra with live-looping — chant, beatbox, handpan and multi-layered voice.' },
-      { y: '2020–', t: 'His Heart Sutra Beatbox Remix reaches over 8 million views during the pandemic, with listeners worldwide sharing how it helped their meditation, calm and sleep.' },
-      { y: '2023–24', t: 'Selected as an SXSW Official Artist two years in a row; his performance on the stage before NASA’s keynote draws wide attention.' },
+      { y: '2020–', t: 'His Heart Sutra Beatbox Remix reaches over 9 million views worldwide, with listeners sharing how the sound brought moments of stillness and calm.' },
+      { y: '2023–24', t: 'Selected as an SXSW Official Artist two years in a row (including a prelude performance before NASA’s keynote at SXSW 2023), and performs at Colours of Ostrava (2024) in the Czech Republic.' },
+      { y: '2025–26', t: 'Expands performances, workshops and talks across the US, Japan and South Korea, including San Francisco Zen Center, Esalen Institute, TEDx, Hongdae Seonwon and Hahoe Festival.' },
     ],
     philosophyTitle: 'Philosophy',
     philosophy: 'Ichigo ichie — this sound is born only in this moment.',
@@ -412,8 +425,11 @@ const en: Dict = {
     stageTitle: 'On Stage',
     mediaTitle: 'Media',
     media: [
-      { label: 'NHK WORLD-JAPAN', sub: 'TV program', url: 'https://www3.nhk.or.jp/nhkworld/en/shows/2105221/' },
+      { label: 'NHK WORLD-JAPAN', sub: 'DIRECT TALK (TV program)', url: 'https://www3.nhk.or.jp/nhkworld/en/shows/2105221/' },
       { label: 'Audiotalks Podcast', sub: 'Sacred Songs (interview)', url: 'https://audiotalks.podigee.io/52-sacred-songs-yogetsu-akasaka' },
+      { label: 'Yonhap News Agency', sub: 'Interview (South Korea, May 2026)', url: 'https://www.yna.co.kr/view/AKR20260527165200005' },
+      { label: 'BBS Buddhist Broadcasting', sub: 'Official online video feature (South Korea, May 2026)', url: 'https://www.youtube.com/watch?v=SJjaR-zysAA' },
+      { label: 'Harper’s BAZAAR Korea', sub: 'Featured article (South Korea, Nov 2026)', url: 'https://www.harpersbazaar.co.kr/article/1912598' },
     ],
   },
   workshops: {
@@ -421,7 +437,7 @@ const en: Dict = {
     lead: 'Breath · Voice · Movement',
     heading: 'Return to yourself through breath and voice',
     intro:
-      'Interactive sessions that cultivate self-healing, self-expression and self-discovery. Blending Zen teachings with creative practice, each is tailored to its setting — corporate programs, temples, festivals and retreats.',
+      'Interactive sessions that cultivate grounding, self-expression and self-discovery. Blending Zen teachings with creative practice, each is tailored to its setting — corporate programs, temples, festivals and retreats.',
     programs: [
       {
         title: 'Voice of Zen',
@@ -438,25 +454,21 @@ const en: Dict = {
       {
         title: 'Zen Music Journey',
         sub: 'Sound Journey',
-        text: 'Soften through breathwork, then surrender to voice and handpan created in the moment — a sound journey into deep meditation and healing.',
+        text: 'Soften through breathwork, then surrender to voice and handpan created in the moment — a sound journey into deep meditation and stillness.',
         meta: 'Breathwork & Sound Journey on Live-Looping',
       },
     ],
     retreatTitle: 'Living Zen Retreat',
-    retreatSub: 'with Dambi Kim',
+    retreatSub: 'Bespoke Retreats · with Dambi Kim',
     retreatText:
       'A practice-based gathering where tea, scent, zazen, breath and voice become gateways to presence — Zen experienced not as a concept, but as a lived, embodied practice.',
-    retreatPlans: [
-      { title: 'A Taste of Living Zen', meta: 'Half day (5–6 hours)', items: 'Opening tea ceremony / Breathwork & voice activation / Incense ceremony / Zen movement' },
-      { title: 'Embodied Zen Practice', meta: '2–3 days', items: 'Zazen / Incense making / Kōdō / Tea ceremony / Shojin ryori / Zen sound performance / Zen philosophy' },
-      { title: 'A Complete Cycle', meta: '7 days', items: 'Arrival → Scent & impermanence → Body & breath → Zen philosophy → Nourishment → Integration → Zazen & silent departure' },
-    ],
+    retreatNote:
+      'From half-day gatherings to multi-day residencies, each retreat is tailored to your setting, group size and intention — whether at temples, hospitality venues, organizations or international gatherings.',
+    retreatCta: 'Inquire about a retreat',
     privateTitle: '1:1 Sessions',
     privateSub: 'Private Sessions',
     privateText:
       'Private sessions combining breathwork, voice activation and immersive 432Hz handpan. Tuning into the unique vibration of each voice, Yogetsu helps quiet the thinking mind and reconnect the body with its natural intelligence.',
-    trainingTitle: 'Handpan & Live Looping Training',
-    trainingText: 'Training in handpan and live-looping technique. [Draft] Details to be confirmed.',
     cta: 'Inquire about a workshop',
   },
   presence: {
@@ -473,36 +485,38 @@ const en: Dict = {
       'you wish to share stillness across countries and languages',
     ],
     flowTitle: 'Program',
-    flowNote: '[Draft] Structure will be finalized soon.',
+    flowNote: 'No strenuous breathwork or forced breath-holding. You are welcome to keep your mic muted and go at your own pace.',
     flow: [
-      { time: '10 min', title: 'Arrival', sub: 'Settling in', text: 'Settle the space and soften the body.' },
-      { time: '15 min', title: 'Breath', sub: 'Breathwork', text: 'Calm the nervous system and turn inward.' },
-      { time: '15 min', title: 'Voice', sub: 'Chanting', text: 'Feel vibration through sutra and OM.' },
-      { time: '15 min', title: 'Stillness', sub: 'Sitting', text: 'Sit in silence, held by live handpan.' },
-      { time: '5 min', title: 'Return', sub: 'Closing', text: 'Share what arose and return to daily life.' },
+      { time: '10 min', title: 'Arrival', sub: 'Grounding', text: 'Settle into your space, soften the body, and arrive with the breath.' },
+      { time: '15 min', title: 'Zen Reflection', sub: 'Short Talk', text: 'A brief Zen reflection on pausing and finding stillness amid daily change.' },
+      { time: '25 min', title: 'Breath, Voice & Stillness', sub: 'Practice', text: 'Gentle breathwork and vocal practice leading into quiet sitting. Listening quietly is always welcome.' },
+      { time: '10 min', title: 'Integration & Sharing', sub: 'Closing', text: 'After recording stops, optional space to share what you noticed before returning to daily life.' },
     ],
     detailsTitle: 'Details',
     details: [
-      { k: 'Format', v: 'Live on Zoom (camera optional)' },
-      { k: 'Length', v: '60 minutes' },
-      { k: 'Language', v: 'English sessions / Japanese sessions' },
-      { k: 'Fee', v: 'Coming soon' },
+      { k: 'Format', v: 'Live on Zoom (60 min, camera optional)' },
+      { k: 'Replay', v: 'Included (7-day private replay planned). Covers Yogetsu’s talk, voice and guided practice only; recording stops before group sharing.' },
+      { k: 'Language', v: 'English sessions / Japanese sessions (separate dates)' },
+      { k: 'Fee', v: '¥2,500 JPY (planned, tax included)' },
+      { k: 'Minimum', v: '3 paid registrations per session (full refund if cancelled due to fewer than 3)' },
       { k: 'You need', v: 'A device with Zoom, a quiet place to sit, earphones recommended' },
     ],
     scheduleTitle: 'Schedule',
     scheduleEmpty: 'Next dates will be announced soon.',
     priceLabel: 'Fee',
-    pricePending: 'Coming soon',
+    pricePending: '¥2,500 JPY (planned)',
     cta: 'Register',
     ctaPending: 'Get early notice',
-    pendingNote: 'Registration is opening soon. Contact us to receive early notice.',
+    pendingNote: 'Registration is opening soon. Join the mailing list below to receive early notice as soon as the next dates are announced.',
+    minNote: 'If a session has fewer than 3 paid registrations by the deadline, it will be cancelled and refunded in full.',
     faqTitle: 'FAQ',
     faq: [
       { q: 'Do I need meditation experience?', a: 'No. The session is guided step by step for beginners.' },
       { q: 'Do I need to turn my camera on?', a: 'No. You are welcome to keep it off.' },
       { q: 'I feel shy about using my voice.', a: 'Go at your own pace. Simply listening, you will still feel the resonance.' },
       { q: 'What happens after I register?', a: 'Once payment is complete, you will receive your Zoom link by email.' },
-      { q: 'Is there a recording?', a: '[Draft] We will announce whether recordings are available.' },
+      { q: 'Is there a recording?', a: 'Yes. We record Yogetsu’s talk, voice and guided practice, and stop recording before the optional group sharing. Registered participants will receive 7-day private replay access (participant video and sharing are not recorded).' },
+      { q: 'Is there a minimum group size or cancellation policy?', a: 'Each session runs with at least 3 paid registrations. If fewer than 3 register by the deadline, the session will be cancelled with a full refund. Full cancellation terms will be shown clearly on the registration page when dates open.' },
     ],
   },
   events: {
@@ -544,8 +558,19 @@ const en: Dict = {
       'Sound check: 15 minutes (a thorough check is needed to avoid feedback)',
     ],
   },
+  newsletter: {
+    eyebrow: 'Mailing List · Free Audio',
+    title: 'Five minutes to return to breath and voice.',
+    text: 'Join the mailing list to receive a short guided breath & voice audio (coming soon), plus early notice for upcoming “A Moment of Presence” sessions and live performances.',
+    emailLabel: 'Email address',
+    placeholder: 'your@email.com',
+    submit: 'Join for free audio & updates',
+    note: '1–2 letters per month. Unsubscribe anytime (English / Japanese).',
+    pending:
+      'Our mailing list (Kit) is currently being connected. For early notice before registration opens, please follow @yochanting on Instagram or write to bookings@yogetsuakasaka.com.',
+  },
   footer: {
-    tagline: 'Music for Transformation',
+    tagline: 'From Rhythm to Stillness',
     rights: 'All rights reserved.',
   },
 };
