@@ -1,47 +1,22 @@
 ---
 /**
- * ロゴマーク「陽月」：円相の月（筆の入りとかすれ）＋太陽
- * 形は design/logo/generate2.py で生成。variant で B-1〜B-4 を切り替え。
- *  1: 円相の月＋内側に小さな太陽
- *  2: 円相の月が太陽を抱く（サイトの既定）
- *  3: 太陽の中に月（墨の円相）
- *  4: 太陽の中に月（白い円相）
- * 月の色は currentColor（3 は墨色固定）。
+ * ロゴマーク「陽月」：皆既日食（第11案 L0）
+ * 光の冠に包まれた月（墨の円）の縁を、金の円相が走る。
+ * 元データ：design/logo/mark-L0-dark.svg（generate10.py で生成）
+ * 同じページに複数置いても壊れないよう、グラデーション等の id を個別化する。
  */
-import paths from '../assets/logo-paths.json';
+import raw from '../assets/logo-mark.svg?raw';
 
-interface Props { size?: number; class?: string; title?: string; variant?: 1 | 2 | 3 | 4 }
-const { size = 44, class: cls = '', title, variant = 2 } = Astro.props;
-const gid = `sun-${Math.random().toString(36).slice(2, 8)}`;
+interface Props { size?: number; class?: string; title?: string }
+const { size = 44, class: cls = '', title } = Astro.props;
+const uid = Math.random().toString(36).slice(2, 8);
+const inner = raw
+  .replace(/^<svg[^>]*>/, '')
+  .replace(/<\/svg>\s*$/, '')
+  .replace(/id="([\w-]+)"/g, `id="$1-${uid}"`)
+  .replace(/url\(#([\w-]+)\)/g, `url(#$1-${uid})`);
 ---
-<svg class={`enso ${cls}`} width={size} height={size} viewBox="-2 -2 104 104" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'}>
+<svg class={`enso ${cls}`} width={size} height={size} viewBox="0 0 100 100" role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'}>
   {title && <title>{title}</title>}
-  <defs>
-    <radialGradient id={gid} cx=".38" cy=".35" r=".7">
-      <stop offset="0" stop-color="#F6DFAE" />
-      <stop offset=".55" stop-color="#D9A04F" />
-      <stop offset="1" stop-color="#A9662A" />
-    </radialGradient>
-  </defs>
-  {variant === 1 && (
-    <>
-      <path d={paths.moon} fill="currentColor" />
-      <circle cx="58" cy="41" r="9" fill={`url(#${gid})`} />
-    </>
-  )}
-  {variant === 2 && (
-    <>
-      <circle cx="55" cy="45" r="22" fill={`url(#${gid})`} />
-      <path d={paths.moon} fill="currentColor" />
-    </>
-  )}
-  {(variant === 3 || variant === 4) && (
-    <>
-      <circle cx="50" cy="50" r="48" fill={`url(#${gid})`} />
-      {variant === 4 && <circle cx="50" cy="50" r="38" fill="#7a4a1c" fill-opacity=".28" />}
-      <g transform="translate(50 50) scale(.74) translate(-50 -50)">
-        <path d={paths.moonFat} fill={variant === 3 ? '#1B1916' : '#F4EFE6'} fill-opacity={variant === 3 ? '.92' : '1'} />
-      </g>
-    </>
-  )}
+  <Fragment set:html={inner} />
 </svg>
