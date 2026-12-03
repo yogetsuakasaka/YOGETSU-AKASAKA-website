@@ -38,7 +38,7 @@ const ja = {
   },
   home: {
     eyebrow: 'Music · Breath · Voice · Zen',
-    title: '響きに没入し、\n静けさに還る。',
+    title: '重なる音の向こうに\n聴こえる静寂',
     subtitle: '声明・ビートボックス・ハンドパンが織りなすライブルーピング。',
     ctaPresence: '60分のオンライン講座について',
     ctaVideo: 'Performance Video',
