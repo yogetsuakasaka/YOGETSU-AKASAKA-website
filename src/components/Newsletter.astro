@@ -23,6 +23,7 @@ const surfaceClass =
         ? 'section--ink2'
         : '';
 ---
+{endpoint && (
 <section class:list={['section', 'nl-sec', surfaceClass]} id={id}>
   <div class="wrap nl">
     <div class="nl__copy reveal">
@@ -58,6 +59,7 @@ const surfaceClass =
     </form>
   </div>
 </section>
+)}
 
 <script>
   document.querySelectorAll<HTMLFormElement>('[data-newsletter]').forEach((form) => {

@@ -6,7 +6,7 @@ import { t } from '../i18n/ui';
 import { type Lang } from '../i18n/utils';
 import { site } from '../data/site';
 
-import heroImg from '../assets/photos/stage-blue.jpg';
+import heroImg from '../assets/photos/booking-hero-handpan.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -16,7 +16,9 @@ const endpoint = site.bookingEndpoint;
 const typeKeys = ['live', 'workshop', 'talk', 'retreat', 'private', 'media', 'other'] as const;
 ---
 <BaseLayout lang={lang} route="booking" title={d.title} description={d.intro}>
-  <PageHero image={heroImg} title={d.title} sub={d.lead} position="50% 25%" />
+  <div class="booking-hero">
+    <PageHero image={heroImg} title={d.title} sub={d.lead} position="56% 36%" />
+  </div>
 
   <section class="section section--light">
     <div class="wrap book">
@@ -67,10 +69,6 @@ const typeKeys = ['live', 'workshop', 'talk', 'retreat', 'private', 'media', 'ot
           <p class="muted" style="margin:10px 0 6px">{d.directText}</p>
           <a class="mail" href={`mailto:${site.email}`}><Icon name="mail" size={22} /> {site.email}</a>
         </div>
-        <div class="side__block reveal">
-          <p class="eyebrow">{d.riderTitle}</p>
-          <ul class="rider">{d.rider.map((r) => <li>{r}</li>)}</ul>
-        </div>
       </aside>
     </div>
   </section>
@@ -95,6 +93,11 @@ const typeKeys = ['live', 'workshop', 'talk', 'retreat', 'private', 'media', 'ot
 </script>
 
 <style>
+  .booking-hero :global(.page-hero__img img) { object-position: 62% 34% !important; opacity: 0.84; }
+  @media (min-width: 900px) {
+    .booking-hero :global(.page-hero) { min-height: 68svh; background: var(--ink); }
+    .booking-hero :global(.page-hero__img img) { object-position: 54% 38% !important; opacity: 0.82; }
+  }
   .book { display: grid; gap: 64px; }
   @media (min-width: 960px) { .book { grid-template-columns: 7fr 4fr; gap: 80px; } .side { padding-top: 120px; } }
   .form { display: grid; gap: 22px; margin-top: 40px; }
@@ -117,9 +120,6 @@ const typeKeys = ['live', 'workshop', 'talk', 'retreat', 'private', 'media', 'ot
   .chip input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
   .form__notice { background: #fff4e3; border-left: 3px solid var(--amber); padding: 14px 16px; font-size: .92rem; }
   .side { display: grid; gap: 48px; align-content: start; }
-  .rider { margin-top: 14px; display: grid; gap: 10px; font-size: .9rem; color: var(--muted-on-light); }
-  .rider li { padding-left: 18px; position: relative; }
-  .rider li::before { content: ''; position: absolute; left: 0; top: .8em; width: 8px; height: 1px; background: var(--amber-deep); }
   .mail { display: inline-flex; gap: 10px; align-items: center; font-family: var(--serif-en); font-size: 1.15rem; text-decoration: none; word-break: break-all; }
   .mail:hover { color: var(--amber-deep); }
 </style>

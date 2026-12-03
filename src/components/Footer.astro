@@ -22,8 +22,17 @@ const year = new Date().getFullYear();
     <div class="ftr__brand">
       <Enso size={64} />
       <div>
-        <p class="ftr__name">YOGETSU AKASAKA</p>
-        <p class="ftr__ja">赤坂 陽月</p>
+        {lang === 'ja' ? (
+          <>
+            <p class="ftr__name ftr__name--ja">赤坂 陽月</p>
+            <p class="ftr__sub">YOGETSU AKASAKA</p>
+          </>
+        ) : (
+          <>
+            <p class="ftr__name">YOGETSU AKASAKA</p>
+            <p class="ftr__ja">赤坂 陽月</p>
+          </>
+        )}
         <p class="ftr__tag">{d.footer.tagline}</p>
       </div>
     </div>
@@ -46,9 +55,11 @@ const year = new Date().getFullYear();
 <style>
   .ftr { background: var(--ink); border-top: 1px solid var(--line-dark); padding-top: 64px; color: var(--muted-on-dark); }
   .ftr__inner { display: grid; gap: 40px; }
-  .ftr__brand { display: flex; gap: 18px; align-items: center; color: var(--paper); }
+  .ftr__brand { display: flex; gap: 20px; align-items: center; color: var(--paper); }
   .ftr__name { font-family: var(--serif-en); letter-spacing: .24em; font-size: 1.1rem; }
+  .ftr__name--ja { font-family: var(--serif-ja); font-weight: 400; font-size: 1.55rem; line-height: 1.2; letter-spacing: .34em; word-spacing: .32em; }
   .ftr__ja { font-family: var(--serif-ja); letter-spacing: .4em; font-size: .8rem; color: var(--muted-on-dark); }
+  .ftr__sub { font-family: var(--serif-en); font-size: .88rem; letter-spacing: .24em; word-spacing: .3em; color: rgba(244, 239, 230, 0.68); margin-top: 6px; white-space: nowrap; }
   .ftr__tag { font-family: var(--serif-en); font-style: italic; color: var(--amber); margin-top: 4px; }
   .ftr__nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; font-family: var(--serif-en); font-size: 1.05rem; }
   .ftr__nav a { text-decoration: none; }

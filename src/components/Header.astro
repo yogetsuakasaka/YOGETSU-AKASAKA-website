@@ -10,11 +10,20 @@ const d = t(lang);
 ---
 <header class="hdr" data-header>
   <div class="hdr__bar">
-    <a class="brand" href={href(lang, 'home')} aria-label={d.meta.siteName}>
+    <a class={`brand${lang === 'ja' ? ' brand--ja' : ''}`} href={href(lang, 'home')} aria-label={d.meta.siteName}>
       <Enso size={46} class="brand__mark" />
       <span class="brand__text">
-        <span class="brand__en">YOGETSU<br />AKASAKA</span>
-        <span class="brand__ja">赤坂 陽月</span>
+        {lang === 'ja' ? (
+          <>
+            <span class="brand__ja-main">赤坂 陽月</span>
+            <span class="brand__en-sub">YOGETSU AKASAKA</span>
+          </>
+        ) : (
+          <>
+            <span class="brand__en">YOGETSU<br />AKASAKA</span>
+            <span class="brand__ja">赤坂 陽月</span>
+          </>
+        )}
       </span>
     </a>
 
@@ -79,10 +88,14 @@ const d = t(lang);
     padding: 18px var(--gutter); max-width: 1400px; margin-inline: auto; transition: padding .4s var(--ease); }
   .hdr.is-solid .hdr__bar { padding-block: 10px; }
   .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--paper); position: relative; z-index: 2; }
+  .brand--ja { gap: 18px; }
   .brand :global(.brand__mark) { color: var(--paper); flex: none; }
   .brand__text { display: grid; gap: 2px; }
+  .brand--ja .brand__text { gap: 6px; }
   .brand__en { font-family: var(--serif-en); font-size: 1.02rem; line-height: 1.15; letter-spacing: 0.22em; }
   .brand__ja { font-family: var(--serif-ja); font-size: 0.78rem; letter-spacing: 0.42em; color: var(--muted-on-dark); }
+  .brand__ja-main { font-family: var(--serif-ja); font-weight: 400; font-size: 1.48rem; line-height: 1.15; letter-spacing: 0.34em; word-spacing: 0.32em; color: var(--paper); white-space: nowrap; }
+  .brand__en-sub { font-family: var(--serif-en); font-weight: 400; font-size: 0.86rem; line-height: 1.15; letter-spacing: 0.24em; word-spacing: 0.3em; color: rgba(244, 239, 230, 0.68); white-space: nowrap; }
   .hdr__right { display: flex; align-items: center; gap: 14px; position: relative; z-index: 2; }
 
   .lang { display: inline-flex; border: 1px solid rgba(244,239,230,.7); border-radius: 999px; padding: 3px; }
@@ -112,8 +125,21 @@ const d = t(lang);
   .menu__foot a:hover { color: var(--amber-light); }
   :global(html.menu-open) { overflow: hidden; }
 
-  @media (max-width: 380px) {
+  @media (max-width: 600px) {
+    .brand--ja { gap: 10px; }
+    .brand--ja .brand__text { gap: 4px; }
+    .brand__ja-main { font-size: 1.08rem; letter-spacing: 0.22em; word-spacing: 0.18em; }
+    .brand__en-sub { font-size: 0.64rem; letter-spacing: 0.16em; word-spacing: 0.16em; }
+    .brand--ja :global(.brand__mark) { width: 38px; height: 38px; }
+  }
+
+  @media (max-width: 420px) {
     .brand__en { font-size: .9rem; letter-spacing: .16em; }
-    .brand :global(.brand__mark) { width: 38px; height: 38px; }
+    .brand--ja { gap: 8px; }
+    .brand__ja-main { font-size: 0.98rem; letter-spacing: 0.16em; word-spacing: 0.12em; }
+    .brand__en-sub { font-size: 0.58rem; letter-spacing: 0.12em; word-spacing: 0.1em; }
+    .brand :global(.brand__mark) { width: 34px; height: 34px; }
+    .hdr__right { gap: 8px; }
+    .lang a { min-width: 38px; min-height: 30px; font-size: 0.84rem; }
   }
 </style>

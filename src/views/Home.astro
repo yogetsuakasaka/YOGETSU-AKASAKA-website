@@ -9,11 +9,10 @@ import { href, type Lang, type RouteKey } from '../i18n/utils';
 import { site, featuredOn } from '../data/site';
 import { splitEvents, formatDate, categoryLabel } from '../data/events';
 
-import heroImg from '../assets/photos/hero-lantern.jpg';
-import heroWide from '../assets/photos/live-red.jpg';
-import imgLive from '../assets/photos/stage-gesture.jpg';
+import heroImg from '../assets/photos/hero-candle.jpg';
+import imgLive from '../assets/photos/live-blue-mic.jpg';
 import imgWorkshop from '../assets/photos/workshop-hall.jpg';
-import imgTalk from '../assets/photos/talk-hall.jpg';
+import imgTalk from '../assets/photos/talk-be-here-now.jpg';
 import imgPresence from '../assets/photos/meditation-pavilion.jpg';
 import imgClosing from '../assets/photos/incense-tea.jpg';
 
@@ -29,8 +28,18 @@ const videoHref = site.featuredVideoId
 <BaseLayout lang={lang} route="home">
   <!-- Hero -->
   <section class="hero">
-    <Picture class="hero__img hero__img--tall" src={heroImg} alt="" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <Picture class="hero__img hero__img--wide" src={heroWide} alt="" formats={['avif', 'webp']} widths={[1200, 1800, 2400]} sizes="100vw" loading="eager" />
+    <div class="hero__media" aria-hidden="true">
+      <Picture
+        class="hero__img"
+        src={heroImg}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[480, 800, 1200, 1800]}
+        sizes="(min-width: 900px) 54vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="wrap hero__inner">
       <p class="hero__eyebrow">{d.eyebrow}</p>
@@ -45,6 +54,7 @@ const videoHref = site.featuredVideoId
           <Icon name="play" size={20} /> {d.ctaVideo}
         </a>
       </div>
+      <a class="textlink hero__booking" href={href(lang, 'booking')}>{d.ctaBookingHero} <Icon name="arrow" size={16} /></a>
     </div>
   </section>
 
@@ -69,7 +79,7 @@ const videoHref = site.featuredVideoId
       <p class="eyebrow">{d.introLabel}</p>
       <h2 class="h-section">{d.introTitle}</h2>
       <p class="intro__text">{d.intro}</p>
-      <a class="textlink" href={href(lang, 'about')}>About Yogetsu <Icon name="arrow" size={18} /></a>
+      <a class="textlink" href={href(lang, 'about')}>{d.ctaAbout} <Icon name="arrow" size={18} /></a>
     </div>
   </section>
 
@@ -133,7 +143,7 @@ const videoHref = site.featuredVideoId
       ) : (
         <p class="muted ev-empty reveal">{d.eventsEmpty}</p>
       )}
-      <a class="textlink" href={href(lang, 'events')}>All events <Icon name="arrow" size={18} /></a>
+      <a class="textlink" href={href(lang, 'events')}>{d.ctaAllEvents} <Icon name="arrow" size={18} /></a>
     </div>
   </section>
 
@@ -158,7 +168,7 @@ const videoHref = site.featuredVideoId
       <h2 class="h-section">{d.closingTitle}</h2>
       <p class="muted">{d.closingText}</p>
       <div class="closing__ctas">
-        <a class="btn btn--gold" href={href(lang, 'booking')}>Booking <span aria-hidden="true">›</span></a>
+        <a class="btn btn--gold" href={href(lang, 'booking')}>{d.ctaClosingBooking} <span aria-hidden="true">›</span></a>
       </div>
     </div>
   </section>
@@ -166,12 +176,12 @@ const videoHref = site.featuredVideoId
 
 <style>
   /* Hero */
-  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; }
-  .hero :global(.hero__img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; }
-  .hero :global(.hero__img--tall) { object-position: 50% 30%; }
-  .hero :global(.hero__img--wide) { display: none; object-position: 20% 40%; }
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; isolation: isolate; background: var(--ink); }
+  .hero__media { position: absolute; inset: 0; z-index: -3; overflow: hidden; }
+  .hero__media :global(picture), .hero__media :global(img) { width: 100%; height: 100%; }
+  .hero__media :global(img) { object-fit: cover; object-position: 50% 20%; }
   .hero::after { content: ''; position: absolute; inset: 0; z-index: -2;
-    background: linear-gradient(180deg, rgba(14,13,11,.55) 0%, rgba(14,13,11,.05) 28%, rgba(14,13,11,.35) 55%, rgba(14,13,11,.95) 100%); }
+    background: linear-gradient(180deg, rgba(14,13,11,.52) 0%, rgba(14,13,11,.05) 24%, rgba(14,13,11,.28) 54%, rgba(14,13,11,.94) 100%); }
   .hero__glow { position: absolute; inset: auto -20% -10% -20%; height: 50%; z-index: -1;
     background: radial-gradient(50% 60% at 50% 100%, rgba(200,137,58,.28), transparent 70%); animation: breathe 8s ease-in-out infinite; }
   @keyframes breathe { 0%,100% { opacity: .6 } 50% { opacity: 1 } }
@@ -180,16 +190,27 @@ const videoHref = site.featuredVideoId
   .hero__title { font-family: var(--serif-ja); font-weight: 400; font-size: clamp(2.3rem, 10vw, 4.6rem); line-height: 1.35; letter-spacing: .06em; margin: 14px 0 18px; }
   :global(html[lang='en']) .hero__title { font-family: var(--serif-en); font-size: clamp(2.3rem, 9vw, 4.8rem); line-height: 1.12; letter-spacing: .01em; }
   .hero__title span, .hero__sub span { display: block; }
-  .hero__sub { font-family: var(--serif-en); font-style: italic; font-size: clamp(1.15rem, 3.6vw, 1.45rem); line-height: 1.45; color: var(--muted-on-dark); }
+  .hero__sub { font-family: var(--serif-ja); font-style: normal; font-size: clamp(0.96rem, 2.8vw, 1.12rem); line-height: 1.75; letter-spacing: .04em; color: var(--muted-on-dark); max-width: 34em; }
+  :global(html[lang='en']) .hero__sub { font-family: var(--serif-en); font-style: italic; font-size: clamp(1.15rem, 3.4vw, 1.42rem); line-height: 1.45; letter-spacing: .01em; max-width: 28em; }
   .hero__ctas { display: grid; gap: 14px; margin-top: 36px; max-width: 420px; }
   .hero__cta { justify-content: space-between; padding-inline: 28px 22px; min-height: 72px; text-align: center; }
   .hero__cta-text { display: grid; flex: 1; line-height: 1.4; }
   .hero__cta-text strong { font-family: var(--serif-en); font-weight: 500; font-size: 1.25rem; letter-spacing: .02em; }
   .hero__cta-text small { font-size: .85rem; letter-spacing: .1em; }
+  .hero__booking { margin-top: 22px; font-size: .95rem; color: var(--muted-on-dark); }
   @media (min-width: 900px) {
-    .hero :global(.hero__img--tall) { display: none; }
-    .hero :global(.hero__img--wide) { display: block; }
-    .hero::after { background: linear-gradient(270deg, rgba(14,13,11,.94) 0%, rgba(14,13,11,.7) 38%, rgba(14,13,11,.05) 70%), linear-gradient(180deg, rgba(14,13,11,.5), transparent 25%, transparent 75%, rgba(14,13,11,.7)); }
+    .hero__media { inset: 0 auto 0 max(0px, calc(50% - 740px)); width: min(54%, 760px); }
+    .hero__media :global(img) { object-position: 50% 18%; }
+    .hero__media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(270deg, var(--ink) 0%, rgba(14,13,11,.85) 14%, rgba(14,13,11,.22) 34%, transparent 56%),
+        linear-gradient(90deg, rgba(14,13,11,.55) 0%, transparent 16%),
+        linear-gradient(180deg, rgba(14,13,11,.55) 0%, transparent 18%, transparent 82%, rgba(14,13,11,.85) 100%);
+    }
+    .hero::after { background: none; }
     .hero { align-items: center; }
     .hero__inner { max-width: 1400px; display: grid; justify-items: start; padding-left: max(var(--gutter), 52%); }
     .hero__ctas { grid-template-columns: auto auto; max-width: none; justify-content: start; }
@@ -219,8 +240,8 @@ const videoHref = site.featuredVideoId
   /* Offerings */
   .offer-list { display: grid; gap: clamp(56px, 9vw, 110px); margin-top: 48px; }
   .offer { display: grid; gap: 24px; align-items: center; }
-  .offer__img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; }
-  .offer__img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
+  .offer__img { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 2px; }
+  .offer__img :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transition: transform 1.6s var(--ease); }
   .offer:hover .offer__img :global(img) { transform: scale(1.04); }
   .offer__num { font-family: var(--serif-en); color: var(--amber); letter-spacing: .1em; }
   .offer__title { font-family: var(--serif-en); font-size: clamp(1.9rem, 5vw, 2.8rem); font-weight: 400; margin-top: 4px; }

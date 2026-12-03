@@ -7,8 +7,8 @@ import Icon from '../components/Icon.astro';
 import { t } from '../i18n/ui';
 import { href, type Lang } from '../i18n/utils';
 
-import heroImg from '../assets/photos/stage-gesture.jpg';
-import portrait from '../assets/photos/portrait-smile.jpg';
+import heroImg from '../assets/photos/about-hero-blue.jpg';
+import portrait from '../assets/photos/about-handpan-stage.jpg';
 import handpan from '../assets/photos/handpan-forest.jpg';
 
 interface Props { lang: Lang }
@@ -16,7 +16,9 @@ const { lang } = Astro.props;
 const d = t(lang).about;
 ---
 <BaseLayout lang={lang} route="about" title={d.title} description={d.body[0]}>
-  <PageHero image={heroImg} title={d.title} sub={d.lead} position="50% 30%" />
+  <div class="about-hero">
+    <PageHero image={heroImg} title={d.title} sub={d.lead} position="50% 22%" />
+  </div>
 
   <section class="section section--light">
     <div class="wrap about">
@@ -24,7 +26,7 @@ const d = t(lang).about;
         <Picture src={portrait} alt="Yogetsu Akasaka" formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 900px) 40vw, 100vw" />
       </div>
       <div class="about__text">
-        <p class="eyebrow reveal">Yogetsu Akasaka · 赤坂 陽月</p>
+        <p class="eyebrow reveal">{lang === 'ja' ? '赤坂 陽月 · Yogetsu Akasaka' : 'Yogetsu Akasaka · 赤坂 陽月'}</p>
         <h2 class="h-section reveal">{d.heading}</h2>
         {d.body.map((p) => <p class="about__p reveal">{p}</p>)}
       </div>
@@ -68,9 +70,37 @@ const d = t(lang).about;
 </BaseLayout>
 
 <style>
+  .about-hero :global(.page-hero) { background: var(--ink); }
+  .about-hero :global(.page-hero__img),
+  .about-hero :global(.page-hero__img img) {
+    object-fit: cover;
+    object-position: 50% 24%;
+    opacity: 0.78;
+  }
+  @media (min-width: 900px) {
+    .about-hero :global(.page-hero__img) {
+      left: auto;
+      right: 6%;
+      width: min(52vw, 680px);
+      opacity: 0.72;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 84%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 84%, transparent 100%);
+    }
+    .about-hero :global(.page-hero__img img) {
+      object-position: 50% 22%;
+      opacity: 1;
+    }
+  }
   .about { display: grid; gap: 48px; }
   .about__portrait { aspect-ratio: 4 / 5; overflow: hidden; }
-  .about__portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: sepia(.12); }
+  .about__portrait :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 56% 62%;
+    transform: scale(1.13);
+    transform-origin: 56% 78%;
+  }
   .about__p { margin-top: 24px; line-height: 2.1; }
   :global(html[lang='en']) .about__p { line-height: 1.8; }
   @media (min-width: 900px) {

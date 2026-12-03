@@ -5,7 +5,7 @@ import type { Lang } from './utils';
 
 const ja = {
   meta: {
-    siteName: 'Yogetsu Akasaka 赤坂陽月',
+    siteName: '赤坂陽月 Yogetsu Akasaka',
     defaultDescription:
       '禅僧・ミュージシャン 赤坂陽月（Yogetsu Akasaka）の公式サイト。声明・ビートボックス・ハンドパンによるライブルーピング、ワークショップ、オンライン講座「A Moment of Presence」。',
   },
@@ -38,10 +38,14 @@ const ja = {
   },
   home: {
     eyebrow: 'Music · Breath · Voice · Zen',
-    title: '音と呼吸で、\n今この瞬間へ。',
-    subtitle: 'A Journey into Presence\nthrough Sound and Breath',
-    ctaPresence: 'オンライン講座に参加する',
+    title: '響きに没入し、\n静けさに還る。',
+    subtitle: '声明・ビートボックス・ハンドパンが織りなすライブルーピング。',
+    ctaPresence: '60分のオンライン講座について',
     ctaVideo: 'Performance Video',
+    ctaBookingHero: '出演・講演・ワークショップのご依頼',
+    ctaAbout: 'プロフィールを見る',
+    ctaAllEvents: 'すべての予定',
+    ctaClosingBooking: '出演・講演のご相談',
     pillars: [
       { key: 'music', title: 'Music', sub: '音楽・ライブ', icon: 'wave' },
       { key: 'workshops', title: 'Workshops', sub: 'ワークショップ', icon: 'lotus' },
@@ -77,10 +81,10 @@ const ja = {
     presenceLabel: 'Online Program',
     presenceTitle: 'A Moment of Presence',
     presenceText:
-      '禅の短い話、自然な呼吸、声、そして静けさを分かち合う60分のオンラインプログラム。Zoom で世界のどこからでも参加でき、日本語の回・英語の回を別日程で開催します（7日間の見逃し録画視聴つき）。',
+      '禅の短い話、自然な呼吸、声、そして静けさを分かち合う60分のオンラインプログラム。Zoom で世界のどこからでも参加でき、日本語の回・英語の回を別日程で開催します（購入者限定の7日間見逃し録画視聴を予定）。',
     eventsLabel: 'Upcoming',
     eventsTitle: '今後の予定',
-    eventsEmpty: '新しい予定は近日発表します。最新情報は Instagram でもお知らせしています。',
+    eventsEmpty: '新しい予定は決まりしだいお知らせします。最新情報は Instagram でも発信しています。',
     stats: [
       { n: '9M+', l: '「般若心経ビートボックス」再生回数' },
       { n: '178K', l: 'YouTube チャンネル登録者' },
@@ -93,7 +97,7 @@ const ja = {
   },
   about: {
     title: 'About',
-    lead: '禅僧／ミュージシャン',
+    lead: '瞑想音楽家／禅僧',
     heading: '古い祈りと、新しい音のあいだに。',
     body: [
       '赤坂陽月（Yogetsu Akasaka）は東京生まれの禅僧であり、ビートボクサー、ハンドパン奏者、ライブルーピング・アーティスト。古くからの伝統と現代のサウンドスケープをつなぐ表現を続けています。',
@@ -144,6 +148,7 @@ const ja = {
     media: [
       { label: 'NHK WORLD-JAPAN', sub: 'DIRECT TALK（テレビ番組）', url: 'https://www3.nhk.or.jp/nhkworld/en/shows/2105221/' },
       { label: 'Audiotalks Podcast', sub: 'Sacred Songs（インタビュー）', url: 'https://audiotalks.podigee.io/52-sacred-songs-yogetsu-akasaka' },
+      { label: 'Meltingpot Forum', sub: 'Voices of Meltingpot（チェコ・インタビュー動画／2025年2月）', url: 'https://www.youtube.com/watch?v=PMnZ4bfeppQ' },
       { label: 'Yonhap News Agency', sub: '韓国・聯合ニュース インタビュー（2026年5月）', url: 'https://www.yna.co.kr/view/AKR20260527165200005' },
       { label: 'BBS Buddhist Broadcasting', sub: '韓国・BBS 仏教放送 公式オンライン動画（2026年5月）', url: 'https://www.youtube.com/watch?v=SJjaR-zysAA' },
       { label: 'Harper’s BAZAAR Korea', sub: '韓国カルチャー誌 掲載記事（2026年11月）', url: 'https://www.harpersbazaar.co.kr/article/1912598' },
@@ -219,12 +224,13 @@ const ja = {
       { k: '必要なもの', v: 'Zoom が使える端末、静かに座れる場所、イヤホン推奨' },
     ],
     scheduleTitle: 'Schedule',
-    scheduleEmpty: '次回の日程は近日公開します。',
+    scheduleEmpty: '次回の日程は、決まりしだいこのページでお知らせします。',
     priceLabel: '参加費',
     pricePending: '¥2,500（予定）',
     cta: 'お申し込み',
     ctaPending: '先行案内を受け取る',
-    pendingNote: 'お申し込みの受付は準備中です。下の先行案内（ニュースレター）にご登録いただくと、次回日程を優先してお知らせします。',
+    pendingNote: '現在、次回開催の準備中です。最新のお知らせは Instagram（@yochanting）でもご案内しています。',
+    instagramFollowLabel: 'Instagram（@yochanting）を見る',
     minNote: '※ 申込締切時点で各回の有料申込が3名未満の場合は開催を見送り、参加費を全額返金します。',
     faqTitle: 'FAQ',
     faq: [
@@ -241,7 +247,7 @@ const ja = {
     lead: 'イベント',
     heading: '出演・ワークショップ情報',
     upcomingTitle: 'Upcoming',
-    upcomingEmpty: '新しい予定は近日発表します。',
+    upcomingEmpty: '新しい予定は決まりしだいお知らせします。',
     pastTitle: 'Past',
     pastLead: '主な出演・開催実績',
   },
@@ -267,13 +273,6 @@ const ja = {
     },
     directTitle: 'Direct',
     directText: 'メールでのご連絡',
-    riderTitle: 'Technical Rider',
-    rider: [
-      'PA への出力：¼インチ・バランスケーブル ×2（出力は本人のオーディオI/Oから）',
-      '安定したキーボードスタンド ×1',
-      'セッティング・撤収：45分',
-      'サウンドチェック：15分（ハウリング防止のため十分な確認が必要）',
-    ],
   },
   newsletter: {
     eyebrow: 'Mailing List · Free Audio',
@@ -321,10 +320,14 @@ const en: Dict = {
   },
   home: {
     eyebrow: 'Music · Breath · Voice · Zen',
-    title: 'Into this moment,\nthrough sound and breath.',
-    subtitle: 'A Journey into Presence\nthrough Sound and Breath',
-    ctaPresence: 'Join the Online Program',
+    title: 'Between sound\nand silence.',
+    subtitle: 'Hypnotic live-looping of Buddhist chant, beatbox, and handpan.',
+    ctaPresence: 'About the 60-min online practice',
     ctaVideo: 'Performance Video',
+    ctaBookingHero: 'Invite Yogetsu — live, workshops, talks',
+    ctaAbout: 'About Yogetsu',
+    ctaAllEvents: 'All events',
+    ctaClosingBooking: 'Booking Inquiries',
     pillars: [
       { key: 'music', title: 'Music', sub: 'Live & Releases', icon: 'wave' },
       { key: 'workshops', title: 'Workshops', sub: 'Breath & Voice', icon: 'lotus' },
@@ -332,7 +335,7 @@ const en: Dict = {
       { key: 'booking', title: 'Booking', sub: 'Live & Talks', icon: 'calendar' },
     ],
     introLabel: 'Sound into Stillness',
-    introTitle: 'Sound into Stillness',
+    introTitle: 'Where sound becomes stillness.',
     intro:
       'Born in Tokyo, Yogetsu Akasaka is a Zen Buddhist priest, beatboxer, handpan player and live-looping artist. Layering ancient chant with modern sound, he creates improvised music that exists only once — each note a living expression of ichigo ichie, inviting listeners fully into the present moment.',
     offeringsLabel: 'Offerings',
@@ -341,7 +344,7 @@ const en: Dict = {
       {
         title: 'Live Performance',
         sub: 'Concerts & Festivals',
-        text: 'Zen Experience with Handpan — a once-in-a-lifetime live-looping set fusing Buddhist chanting, beatboxing and handpan for festivals and conferences: a spiritual and musical journey that ignites the soul.',
+        text: 'Zen Experience with Handpan — an improvised live-looping set fusing Buddhist chanting, beatboxing and handpan for festivals and conferences, holding inner stillness and quiet exhilaration at once.',
         link: 'music',
       },
       {
@@ -353,17 +356,17 @@ const en: Dict = {
       {
         title: 'Talks',
         sub: 'Keynotes & Speeches',
-        text: '“What is Zen?” — a talk and guided meditation. Stories from his travels as a Zen priest and musician on Zen and IKIGAI, a Japanese notion of deeper purpose, sparking resilience, clarity and connection.',
+        text: '“What is Zen?” — a talk and guided meditation. Stories from his travels as a Zen priest and musician on Zen and IKIGAI, closing with a guided meditation.',
         link: 'booking',
       },
     ],
     presenceLabel: 'Online Program',
     presenceTitle: 'A Moment of Presence',
     presenceText:
-      'A 60-minute live Zoom program of short Zen reflection, gentle breathing, voice and stillness — held separately in English and Japanese, with 7-day replay access.',
+      'A 60-minute live Zoom program of short Zen reflection, gentle breathing, voice and stillness — held separately in English and Japanese, with 7-day private replay access planned.',
     eventsLabel: 'Upcoming',
     eventsTitle: 'Upcoming Events',
-    eventsEmpty: 'New dates will be announced soon. Follow on Instagram for the latest updates.',
+    eventsEmpty: 'New dates will be posted here as they are set. Follow on Instagram for the latest updates.',
     stats: [
       { n: '9M+', l: 'views of Heart Sutra Beatbox Remix' },
       { n: '178K', l: 'YouTube subscribers' },
@@ -376,11 +379,11 @@ const en: Dict = {
   },
   about: {
     title: 'About',
-    lead: 'Zen Buddhist Priest / Musician',
+    lead: 'Meditation Musician / Zen Buddhist Priest',
     heading: 'Between ancient prayer and new sound.',
     body: [
       'Yogetsu Akasaka, born in Tokyo, is a beatboxer, handpan player, live-looping artist and Zen Buddhist priest whose work bridges ancient traditions and modern soundscapes.',
-      'Combining ethereal handpan melodies, rhythmic beatboxing and Buddhist chant, Yogetsu creates transformative, improvised live-looping music that embodies the Zen philosophy of treasuring each moment as a once-in-a-lifetime experience. His performances guide audiences on a journey of self-discovery and inner peace.',
+      'Combining ethereal handpan melodies, rhythmic beatboxing and Buddhist chant, Yogetsu creates improvised live-looping music that embodies the Zen philosophy of treasuring each moment as a once-in-a-lifetime experience. His performances guide audiences on a journey of self-discovery and inner peace.',
       'During the pandemic, his Heart Sutra Beatbox Remix went viral on YouTube, reaching over 9 million views worldwide. This propelled a global career, with performances at festivals such as Wonderfruit (Thailand), Shambala (UK), Colours of Ostrava (Czech Republic) and SXSW (USA) — where, in 2023 and 2024, he performed as an official artist, including a prelude performance immediately before NASA’s James Webb Space Telescope keynote at SXSW 2023.',
       'Yogetsu also shares his fusion of music and mindfulness at wellness conferences around the world, offering sessions such as Voice Meditation and Active Meditation. Each integrates breathwork with improvised music created in the moment, inviting participants to tune into the here and now and experience the resonant power of the human voice and movement.',
     ],
@@ -427,6 +430,7 @@ const en: Dict = {
     media: [
       { label: 'NHK WORLD-JAPAN', sub: 'DIRECT TALK (TV program)', url: 'https://www3.nhk.or.jp/nhkworld/en/shows/2105221/' },
       { label: 'Audiotalks Podcast', sub: 'Sacred Songs (interview)', url: 'https://audiotalks.podigee.io/52-sacred-songs-yogetsu-akasaka' },
+      { label: 'Meltingpot Forum', sub: 'Voices of Meltingpot — video interview (Czech Republic, Feb 2025)', url: 'https://www.youtube.com/watch?v=PMnZ4bfeppQ' },
       { label: 'Yonhap News Agency', sub: 'Interview (South Korea, May 2026)', url: 'https://www.yna.co.kr/view/AKR20260527165200005' },
       { label: 'BBS Buddhist Broadcasting', sub: 'Official online video feature (South Korea, May 2026)', url: 'https://www.youtube.com/watch?v=SJjaR-zysAA' },
       { label: 'Harper’s BAZAAR Korea', sub: 'Featured article (South Korea, Nov 2026)', url: 'https://www.harpersbazaar.co.kr/article/1912598' },
@@ -502,12 +506,13 @@ const en: Dict = {
       { k: 'You need', v: 'A device with Zoom, a quiet place to sit, earphones recommended' },
     ],
     scheduleTitle: 'Schedule',
-    scheduleEmpty: 'Next dates will be announced soon.',
+    scheduleEmpty: 'The next session is being prepared. Dates will be posted here.',
     priceLabel: 'Fee',
     pricePending: '¥2,500 JPY (planned)',
     cta: 'Register',
     ctaPending: 'Get early notice',
-    pendingNote: 'Registration is opening soon. Join the mailing list below to receive early notice as soon as the next dates are announced.',
+    pendingNote: 'We are preparing the next session. Updates are also shared on Instagram (@yochanting).',
+    instagramFollowLabel: 'Follow @yochanting on Instagram',
     minNote: 'If a session has fewer than 3 paid registrations by the deadline, it will be cancelled and refunded in full.',
     faqTitle: 'FAQ',
     faq: [
@@ -515,7 +520,7 @@ const en: Dict = {
       { q: 'Do I need to turn my camera on?', a: 'No. You are welcome to keep it off.' },
       { q: 'I feel shy about using my voice.', a: 'Go at your own pace. Simply listening, you will still feel the resonance.' },
       { q: 'What happens after I register?', a: 'Once payment is complete, you will receive your Zoom link by email.' },
-      { q: 'Is there a recording?', a: 'Yes. We record Yogetsu’s talk, voice and guided practice, and stop recording before the optional group sharing. Registered participants will receive 7-day private replay access (participant video and sharing are not recorded).' },
+      { q: 'Is there a recording?', a: 'Yes. We record Yogetsu’s talk, voice and guided practice, and stop recording before the optional group sharing. Seven-day private replay access is planned for registered participants (participant video and sharing are not recorded).' },
       { q: 'Is there a minimum group size or cancellation policy?', a: 'Each session runs with at least 3 paid registrations. If fewer than 3 register by the deadline, the session will be cancelled with a full refund. Full cancellation terms will be shown clearly on the registration page when dates open.' },
     ],
   },
@@ -524,7 +529,7 @@ const en: Dict = {
     lead: 'Events',
     heading: 'Performances & Workshops',
     upcomingTitle: 'Upcoming',
-    upcomingEmpty: 'New dates will be announced soon.',
+    upcomingEmpty: 'New dates will be posted here as they are set.',
     pastTitle: 'Past',
     pastLead: 'Selected performances and gatherings',
   },
@@ -550,13 +555,6 @@ const en: Dict = {
     },
     directTitle: 'Direct',
     directText: 'Email',
-    riderTitle: 'Technical Rider',
-    rider: [
-      'Output to PA: 2 × ¼" balanced cables (from the artist’s own audio I/O)',
-      '1 × stable keyboard stand',
-      'Setup / pack-up: 45 minutes',
-      'Sound check: 15 minutes (a thorough check is needed to avoid feedback)',
-    ],
   },
   newsletter: {
     eyebrow: 'Mailing List · Free Audio',

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Enso from '../components/Enso.astro';
+import Icon from '../components/Icon.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { t } from '../i18n/ui';
 import { type Lang } from '../i18n/utils';
@@ -70,15 +71,17 @@ const checkout = site.presenceCheckoutUrl;
         )}
         <div class="price"><span>{d.priceLabel}</span><strong>{d.pricePending}</strong></div>
         {checkout ? (
-          <a class="btn btn--gold btn--block" href={checkout} rel="noopener">{d.cta}</a>
+          <>
+            <a class="btn btn--gold btn--block" href={checkout} rel="noopener">{d.cta}</a>
+            <p class="pay">KOMOJU · Zoom</p>
+          </>
         ) : (
           <>
-            <a class="btn btn--gold btn--block" href="#newsletter">{d.ctaPending}</a>
             <p class="muted small">{d.pendingNote}</p>
+            <a class="textlink card__link" href={site.social.instagram} target="_blank" rel="noopener">{d.instagramFollowLabel} <Icon name="arrow" size={16} /></a>
           </>
         )}
         <p class="muted small">{d.minNote}</p>
-        <p class="pay">KOMOJU · Zoom</p>
       </div>
     </div>
   </section>
@@ -123,6 +126,7 @@ const checkout = site.presenceCheckoutUrl;
   .price { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-block: 1px solid var(--line-dark); margin-bottom: 8px; }
   .price strong { font-family: var(--serif-en); font-size: 1.6rem; font-weight: 400; color: var(--amber-light); }
   .small { font-size: .85rem; }
+  .card__link { justify-self: start; margin-bottom: 4px; }
   .pay { font-size: .75rem; letter-spacing: .2em; color: var(--stone); text-align: center; }
   .faq { margin-top: 24px; border-top: 1px solid var(--line-dark); }
   .faq details { border-bottom: 1px solid var(--line-dark); }

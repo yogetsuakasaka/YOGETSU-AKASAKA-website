@@ -65,16 +65,22 @@ const gallery = [g1, g2, g3, g4, g5, g6];
     <div class="wrap">
       <p class="eyebrow reveal">{d.watchTitle}</p>
       <ul class="videos">
-        {videos.map((v) => (
-          <li class="reveal">
-            <button class="yt" type="button" data-yt={v.id} aria-label={`Play: ${v.title}`}>
-              <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" onerror="this.style.display='none'" />
-              <span class="yt__play" aria-hidden="true"><Icon name="play" size={26} /></span>
-            </button>
-            <p class="yt__tag">{v.tag[lang]}</p>
-            <p class="yt__title">{v.title}</p>
-          </li>
-        ))}
+        {videos.map((v) => {
+          const [main, sub] = v.title.split(' ─ ');
+          return (
+            <li class="reveal">
+              <button class="yt" type="button" data-yt={v.id} aria-label={`Play: ${v.title}`}>
+                <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" onerror="this.style.display='none'" />
+                <span class="yt__play" aria-hidden="true"><Icon name="play" size={26} /></span>
+              </button>
+              <p class="yt__tag">{v.tag[lang]}</p>
+              <p class="yt__title">
+                <span class="yt__title-main">{main}</span>
+                {sub && <span class="yt__title-sub">{sub}</span>}
+              </p>
+            </li>
+          );
+        })}
       </ul>
     </div>
   </section>
@@ -117,7 +123,9 @@ const gallery = [g1, g2, g3, g4, g5, g6];
   .yt:hover img { filter: brightness(.95); transform: scale(1.03); }
   .yt__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-grad); color: #1f160b; box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); }
   .yt__tag { margin-top: 14px; font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--amber-light); }
-  .yt__title { font-family: var(--serif-en); font-size: 1.2rem; line-height: 1.4; margin-top: 2px; }
+  .yt__title { font-family: var(--serif-en); font-size: clamp(1.04rem, 1.8vw, 1.16rem); line-height: 1.4; margin-top: 4px; }
+  .yt__title-main { display: block; color: var(--paper); }
+  .yt__title-sub { display: block; font-family: var(--font-heading); font-size: clamp(0.88rem, 1.45vw, 0.98rem); line-height: 1.5; color: var(--muted-on-dark); margin-top: 2px; }
   .media { margin-top: 24px; border-top: 1px solid var(--line-dark); }
   .media a { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--line-dark); text-decoration: none; }
   .media strong { font-family: var(--serif-en); font-weight: 400; font-size: 1.5rem; }
